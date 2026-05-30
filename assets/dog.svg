@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="98" fill="#C8956C"/>
+  <!-- ears (floppy) -->
+  <ellipse cx="52" cy="42" rx="22" ry="35" fill="#A07050" transform="rotate(-20,52,42)"/>
+  <ellipse cx="148" cy="42" rx="22" ry="35" fill="#A07050" transform="rotate(20,148,42)"/>
+  <ellipse cx="55" cy="45" rx="14" ry="26" fill="#E8C8B0" transform="rotate(-20,55,45)"/>
+  <ellipse cx="145" cy="45" rx="14" ry="26" fill="#E8C8B0" transform="rotate(20,145,45)"/>
+  <!-- face -->
+  <ellipse cx="100" cy="112" rx="58" ry="50" fill="#DEB887"/>
+  <!-- forehead patch -->
+  <ellipse cx="100" cy="82" rx="28" ry="22" fill="#F5DEB3"/>
+  <!-- eyes -->
+  <circle cx="80" cy="98" r="10" fill="white"/>
+  <circle cx="120" cy="98" r="10" fill="white"/>
+  <circle cx="82" cy="99" r="6.5" fill="#3C1F0A"/>
+  <circle cx="118" cy="99" r="6.5" fill="#3C1F0A"/>
+  <circle cx="84" cy="96" r="2.5" fill="white"/>
+  <circle cx="116" cy="96" r="2.5" fill="white"/>
+  <!-- nose -->
+  <ellipse cx="100" cy="116" rx="9" ry="6" fill="#3C1F0A"/>
+  <!-- mouth -->
+  <path d="M90,125 Q100,136 110,125" fill="none" stroke="#3C1F0A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- tongue -->
+  <ellipse cx="100" cy="132" rx="6" ry="5" fill="#FF8888"/>
+</svg>

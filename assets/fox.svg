@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="98" fill="#FF8C42"/>
+  <!-- ears -->
+  <polygon points="40,55 55,10 80,50" fill="#E07030"/>
+  <polygon points="160,55 145,10 120,50" fill="#E07030"/>
+  <polygon points="48,50 58,20 75,48" fill="#FFDCC8"/>
+  <polygon points="152,50 142,20 125,48" fill="#FFDCC8"/>
+  <!-- face -->
+  <ellipse cx="100" cy="115" rx="62" ry="52" fill="#FFAA66"/>
+  <!-- eyes -->
+  <ellipse cx="78" cy="98" rx="12" ry="14" fill="white"/>
+  <ellipse cx="122" cy="98" rx="12" ry="14" fill="white"/>
+  <circle cx="81" cy="100" r="7" fill="#2C1810"/>
+  <circle cx="119" cy="100" r="7" fill="#2C1810"/>
+  <circle cx="83" cy="97" r="2.5" fill="white"/>
+  <circle cx="117" cy="97" r="2.5" fill="white"/>
+  <!-- nose -->
+  <ellipse cx="100" cy="118" rx="8" ry="5" fill="#2C1810"/>
+  <!-- mouth -->
+  <path d="M92,125 Q100,135 108,125" fill="none" stroke="#2C1810" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <circle cx="62" cy="115" r="10" fill="#FF6B6B" opacity="0.4"/>
+  <circle cx="138" cy="115" r="10" fill="#FF6B6B" opacity="0.4"/>
+</svg>

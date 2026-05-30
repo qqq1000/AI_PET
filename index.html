@@ -39,6 +39,7 @@
             display: none;
         }
         .onboarding-card {
+            position: relative;
             background: #fffdf7;
             border-radius: 36px;
             padding: 40px 36px;
@@ -48,6 +49,26 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.18);
             animation: cardIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
         }
+        .onboarding-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e8d5c0;
+            border: none;
+            color: #7a5a3a;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            padding: 0;
+            line-height: 1;
+        }
+        .onboarding-close:hover { background: #d4b896; transform: scale(1.08); }
         @keyframes cardIn {
             from { opacity: 0; transform: translateY(40px) scale(0.94); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -224,12 +245,15 @@
             position: relative;
             width: 130px;
             height: 130px;
-            transition: transform 0.2s ease;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .pet-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
             border-radius: 50%;
             background: #ffe0b5;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -274,7 +298,7 @@
         .stat { margin: 16px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .stat progress { flex: 1; height: 12px; border-radius: 20px; }
         .quick-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
-        .diary-section textarea, .input-area input {
+        .input-area input {
             border-radius: 60px;
             padding: 10px 18px;
             border: 1px solid #e0c8a0;
@@ -335,6 +359,149 @@
         .quick-replies { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
         .collection-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .collect-badge { background: #f5e2c1; border-radius: 40px; padding: 4px 12px; font-size: 0.8rem; }
+
+        /* 食物库存 */
+        .food-inventory { margin-top: 16px; }
+        .food-inventory h3 { margin-bottom: 8px; }
+        .food-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        .food-item {
+            background: #fff8eb;
+            border: 2px solid #e0c8a0;
+            border-radius: 20px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        .food-item:hover { background: #ffe1b9; transform: scale(0.96); border-color: #b48c5c; }
+        .food-item .food-emoji { font-size: 1.3rem; }
+        .food-item .food-count { font-size: 0.7rem; color: #a07e56; background: #f5e2c1; border-radius: 12px; padding: 1px 7px; }
+        .food-item.fav-food { border-color: #f0a040; background: #fff3e0; }
+        .food-item.fav-food::after { content: '❤️'; font-size: 0.6rem; position: absolute; top: -6px; right: -4px; }
+        .food-empty { color: #b09a7c; font-size: 0.8rem; padding: 8px 0; }
+        .chat-img { max-width: 200px; max-height: 200px; border-radius: 18px; margin: 4px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; }
+        .essay-illustration { width: 100%; max-width: 360px; border-radius: 20px; margin: 10px 0; box-shadow: 0 6px 18px rgba(0,0,0,0.12); border: 3px solid #f0dcc0; }
+
+        /* 抚摸动画 - 居中弹出 */
+        .pet-float-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .pet-float-overlay.fade-out { animation: fadeOut 0.4s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; } }
+
+        .pet-float-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ffe0b5;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: petPopIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        @keyframes petPopIn {
+            0%   { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+            60%  { transform: scale(1.15) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .pet-hearts {
+            position: absolute;
+            font-size: 2rem;
+            animation: heartFloat 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes heartFloat {
+            0%   { opacity: 1; transform: translateY(0) scale(0.5); }
+            50%  { opacity: 1; transform: translateY(-60px) scale(1.3); }
+            100% { opacity: 0; transform: translateY(-120px) scale(0.8); }
+        }
+
+        /* ========== 日记弹窗 ========== */
+        .diary-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+        .diary-overlay.hidden { display: none; }
+        .diary-panel {
+            position: relative;
+            background: #fffdf7;
+            border-radius: 28px;
+            padding: 32px 28px;
+            max-width: 600px;
+            width: 92%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        .diary-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e8d5c0;
+            border: none;
+            color: #7a5a3a;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .diary-close:hover { background: #d4b896; }
+        .diary-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .diary-tab {
+            background: #f0e4d0;
+            color: #6b4a2c;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .diary-tab.active { background: #b48c5c; color: #fff; }
+        .diary-tab:hover { opacity: 0.85; }
+        .diary-entry {
+            background: #fffcf3;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid #d4a76a;
+        }
+        .diary-entry.summary-entry { border-left-color: #f0a040; background: #fff8ee; }
+        .diary-entry .entry-date { font-size: 0.75rem; color: #a07e56; margin-bottom: 4px; }
+        .diary-entry .entry-title { font-weight: 700; color: #6b4a2c; margin-bottom: 6px; }
+        .diary-entry .entry-body { font-size: 0.9rem; color: #5a3e2b; line-height: 1.5; white-space: pre-line; }
+        .diary-entry .entry-tag { display: inline-block; background: #f5e2c1; border-radius: 12px; padding: 2px 10px; font-size: 0.7rem; margin-right: 4px; }
+        .diary-empty { text-align: center; color: #b09a7c; padding: 30px 0; font-size: 0.9rem; }
+        body.dark-mode .diary-panel { background: #2c3e3f; color: #ddd; }
+        body.dark-mode .diary-entry { background: #35484a; }
+        body.dark-mode .diary-entry .entry-date, body.dark-mode .diary-entry .entry-body, body.dark-mode .diary-entry .entry-title { color: #ddd; }
+        body.dark-mode .diary-tab { background: #3d5558; color: #ddd; }
+        body.dark-mode .diary-tab.active { background: #b48c5c; }
+
         body.dark-mode .chat-area, body.dark-mode .pet-header { background: rgba(30, 45, 48, 0.85); }
         body.dark-mode .user-msg { background: #2c4c6e; color: white; }
         body.dark-mode .pet-msg { background: #7d5d42; color: white; }
@@ -351,29 +518,30 @@
 <!-- ==================== 首次选择弹窗 ==================== -->
 <div class="onboarding-overlay" id="onboardingOverlay">
     <div class="onboarding-card">
+        <button class="onboarding-close" id="onboardingClose">✕</button>
         <!-- 第一步：选择宠物 -->
         <div class="onboarding-step active" id="step1">
             <h2>🐾 选择你的伙伴</h2>
             <p class="sub">选一只陪伴你的小宠物吧</p>
             <div class="pet-grid" id="petGrid">
-                <div class="pet-card selected" data-pet="assets/fox.gif" data-label="小狐狸">
-                    <img src="assets/fox.gif" alt="狐狸" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🦊%3C/text%3E%3C/svg%3E'">
+                <div class="pet-card selected" data-pet="assets/fox.svg" data-label="小狐狸">
+                    <img src="assets/fox.svg" alt="狐狸">
                     <span class="pet-label">🦊 小狐狸</span>
                 </div>
-                <div class="pet-card" data-pet="assets/cat.gif" data-label="猫咪">
-                    <img src="assets/cat.gif" alt="猫咪" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐱%3C/text%3E%3C/svg%3E'">
+                <div class="pet-card" data-pet="assets/cat.svg" data-label="猫咪">
+                    <img src="assets/cat.svg" alt="猫咪">
                     <span class="pet-label">🐱 猫咪</span>
                 </div>
-                <div class="pet-card" data-pet="assets/dog.gif" data-label="狗狗">
-                    <img src="assets/dog.gif" alt="狗狗" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐶%3C/text%3E%3C/svg%3E'">
+                <div class="pet-card" data-pet="assets/dog.svg" data-label="狗狗">
+                    <img src="assets/dog.svg" alt="狗狗">
                     <span class="pet-label">🐶 狗狗</span>
                 </div>
-                <div class="pet-card" data-pet="assets/rabbit.gif" data-label="兔子">
-                    <img src="assets/rabbit.gif" alt="兔子" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐰%3C/text%3E%3C/svg%3E'">
+                <div class="pet-card" data-pet="assets/rabbit.svg" data-label="兔子">
+                    <img src="assets/rabbit.svg" alt="兔子">
                     <span class="pet-label">🐰 兔子</span>
                 </div>
-                <div class="pet-card" data-pet="assets/dragon.gif" data-label="小龙猫">
-                    <img src="assets/dragon.gif" alt="小龙猫" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐉%3C/text%3E%3C/svg%3E'">
+                <div class="pet-card" data-pet="assets/dragon.svg" data-label="小龙猫">
+                    <img src="assets/dragon.svg" alt="小龙猫">
                     <span class="pet-label">🐉 小龙猫</span>
                 </div>
                 <div class="pet-card upload-card" id="uploadCard">
@@ -390,7 +558,7 @@
             <h2>✏️ 给你的伙伴起个名字</h2>
             <p class="sub" id="step2PetLabel">你选择了 小狐狸</p>
             <div class="preview-section">
-                <img id="step2Preview" src="assets/fox.gif" alt="预览" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🦊%3C/text%3E%3C/svg%3E'">
+                <img id="step2Preview" src="assets/fox.svg" alt="预览" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🦊%3C/text%3E%3C/svg%3E'">
             </div>
             <div class="name-input-group">
                 <input type="text" id="onboardNameInput" placeholder="输入名字..." maxlength="12" autocomplete="off">
@@ -400,6 +568,21 @@
             <br>
             <button class="btn-back" id="backStep1">← 重新选择</button>
         </div>
+    </div>
+</div>
+
+<!-- ==================== 宠物日记弹窗 ==================== -->
+<div class="diary-overlay hidden" id="diaryOverlay">
+    <div class="diary-panel">
+        <button class="diary-close" id="diaryClose">✕</button>
+        <h2 style="color:#6b4a2c; margin-bottom:4px;">📔 宠物日记</h2>
+        <p style="font-size:0.8rem; color:#b09a7c; margin-bottom:16px;">记录我们在一起的每一天</p>
+        <div class="diary-tabs">
+            <button class="diary-tab active" data-tab="logs">📆 每日记录</button>
+            <button class="diary-tab" data-tab="essays">💌 小作文</button>
+            <button class="diary-tab" data-tab="qa">❓ 问答记忆</button>
+        </div>
+        <div id="diaryContent"></div>
     </div>
 </div>
 
@@ -417,17 +600,15 @@
         <div class="quick-actions">
             <button id="feedBtn">🍕 喂食</button><button id="petBtn">✋ 抚摸</button><button id="sleepBtn">😴 睡觉</button>
             <button id="trickBtn">🎭 表演动作</button><button id="storyBtn">🌙 晚安故事</button>
-            <button id="companionModeBtn">📖 伴读模式</button><button id="exportDataBtn">📦 导出数据</button>
+            <button id="exportDataBtn">📦 导出数据</button>
             <button id="voiceToggleBtn">🔊 语音开关</button><button id="curiousBtn">❓ 好奇提问</button>
             <button id="sleepRecordBtn">😴 记录睡觉</button><button id="wakeRecordBtn">🌞 记录起床</button>
             <button id="changePetBtn">🔄 更换宠物</button>
+            <button id="diaryBtn" style="background:#f0a040;">📔 宠物日记</button>
         </div>
-        <div class="diary-section">
-            <h3>📔 相处日常</h3>
-            <textarea id="diaryText" placeholder="写下和宠物的故事，它会记住..."></textarea>
-            <input type="file" id="diaryImage" accept="image/*">
-            <button id="addDiaryBtn" style="margin-top:8px;">📝 添加日常</button>
-            <div id="diaryList" class="diary-list" style="max-height:180px; overflow-y:auto; margin-top:12px;"></div>
+        <div class="food-inventory">
+            <h3>🍱 食物库存</h3>
+            <div id="foodGrid" class="food-grid"></div>
         </div>
         <div class="collection-section">
             <h3>🎁 收藏品图鉴</h3>
@@ -438,7 +619,7 @@
     <main class="main">
         <div class="pet-header">
             <div class="pet-avatar">
-                <img id="petImg" src="assets/fox.gif" alt="宠物" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🦊%3C/text%3E%3C/svg%3E'">
+                <img id="petImg" src="assets/fox.svg" alt="宠物" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🦊%3C/text%3E%3C/svg%3E'">
                 <div id="petDeco" class="pet-deco"></div>
             </div>
             <span id="petNameDisplay" style="font-weight: bold; background:#e0c8a0; padding:6px 18px; border-radius:40px; font-size:1.1rem;">小狐狸</span>
@@ -448,8 +629,14 @@
             <div id="chatLog" class="chat-log"></div>
             <div class="input-area" style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <input type="text" id="userInput" placeholder="对宠物说话...">
+                <input type="file" id="imageUpload" accept="image/*" style="display:none;">
+                <button id="uploadImageBtn" title="上传图片">📷</button>
                 <button id="sendBtn">发送</button>
                 <button id="voiceInputBtn">🎤 语音</button>
+            </div>
+            <div id="imagePreview" style="margin-top:8px; display:none;">
+                <img id="previewImg" style="max-width:120px; max-height:120px; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+                <button id="cancelImageBtn" style="background:#c0392b; font-size:0.75rem; padding:4px 10px; margin-left:8px;">✕ 取消</button>
             </div>
             <div class="quick-replies">
                 <button class="quickReply">我回来啦</button><button class="quickReply">今天好累</button>
@@ -467,6 +654,7 @@
     // ======================== 宠物数据 ========================
     let currentPet = {
         name: '小狐狸',
+        petType: '小狐狸',
         hunger: 50,
         energy: 70,
         affection: 0,
@@ -478,19 +666,66 @@
         diaryEntries: [],
         userAnswers: {},
         sleepRecords: [],
-        reachedMilestones: []
+        reachedMilestones: [],
+        inventory: {},
+        mealReminders: {},
+        collectionStoryCount: 0
     };
     let voiceEnabled = true;
-    let companionMode = false;
+    // 预加载语音列表
+    if (window.speechSynthesis) window.speechSynthesis.getVoices();
+    window.speechSynthesis?.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices());
     let pendingQuestion = null;
-    let selectedPetSrc = 'assets/fox.gif';
+    let pendingImage = null; // base64 图片待发送
+    let selectedPetSrc = 'assets/fox.svg';
     let selectedPetLabel = '小狐狸';
     let lastAffectionMilestone = 0;        // 已触发过的最高里程碑
     let lastAutoQuestionTime = Date.now();  // 上次自动提问时间
     const MILESTONES = [100, 500, 1000, 2000, 5000, 10000, 20000, 50000];
 
+    // ======================== 日记系统 ========================
+    // 日记数据结构
+    if (!currentPet.dailyLogs) currentPet.dailyLogs = [];
+    if (!currentPet.essays) currentPet.essays = [];
+    if (!currentPet.chatHistory) currentPet.chatHistory = [];
+
+    function ensureDiaryData() {
+        if (!currentPet.dailyLogs) currentPet.dailyLogs = [];
+        if (!currentPet.essays) currentPet.essays = [];
+        if (!currentPet.chatHistory) currentPet.chatHistory = [];
+    }
+
+    // ======================== 食物系统 ========================
+    const FOOD_TYPES = {
+        bread:  { emoji: '🍞', name: '面包', hunger: 5,  tier: 1 },
+        cookie: { emoji: '🍪', name: '饼干', hunger: 10, tier: 2 },
+        meat:   { emoji: '🍖', name: '肉肉', hunger: 30, tier: 3 }
+    };
+    // 不同宠物的喜爱度排序 (从最喜欢到最不喜欢)
+    const PET_FOOD_PREFS = {
+        '小狐狸': ['meat', 'cookie', 'bread'],
+        '猫咪':   ['cookie', 'meat', 'bread'],
+        '狗狗':   ['meat', 'bread', 'cookie'],
+        '兔子':   ['bread', 'cookie', 'meat'],
+        '小龙猫': ['cookie', 'bread', 'meat'],
+        '自定义宠物': ['meat', 'cookie', 'bread']
+    };
+
+    function getPetFoodPref() {
+        const prefs = PET_FOOD_PREFS[currentPet.petType] || PET_FOOD_PREFS['小狐狸'];
+        return { fav: prefs[0], mid: prefs[1], least: prefs[2] };
+    }
+
+    function getFoodAffBonus(foodId) {
+        const pref = getPetFoodPref();
+        if (foodId === pref.fav) return 8;
+        if (foodId === pref.least) return 1;
+        return 4;
+    }
+
     // ======================== 首次选择逻辑 ========================
     const onboardingOverlay = document.getElementById('onboardingOverlay');
+    const onboardingClose = document.getElementById('onboardingClose');
     const mainContainer = document.getElementById('mainContainer');
     const step1 = document.getElementById('step1');
     const step2 = document.getElementById('step2');
@@ -580,15 +815,20 @@
         const name = onboardNameInput.value.trim();
         if (!name) return;
         currentPet.name = name;
+        currentPet.petType = selectedPetLabel;
         petNameDisplay.textContent = name;
         applyPetImage(selectedPetSrc);
         localStorage.setItem('petAvatar', selectedPetSrc);
+        initInventory();
         saveData();
         // 隐藏弹窗，显示主界面
         onboardingOverlay.classList.add('hidden');
         mainContainer.classList.remove('hidden');
         initMainApp();
         addSystemMsg('🐾 你好，' + name + '！以后请多关照~');
+        const pref = getPetFoodPref();
+        const favFood = FOOD_TYPES[pref.fav];
+        addSystemMsg('🍱 初始食物已放入库存！' + currentPet.petType + '最爱吃' + favFood.emoji + favFood.name + '哦~');
     }
 
     // 如果之前已完成过选择，直接跳过弹窗
@@ -622,20 +862,25 @@
     const sleepBtn = document.getElementById('sleepBtn');
     const trickBtn = document.getElementById('trickBtn');
     const storyBtn = document.getElementById('storyBtn');
-    const companionModeBtn = document.getElementById('companionModeBtn');
     const exportDataBtn = document.getElementById('exportDataBtn');
     const voiceToggleBtn = document.getElementById('voiceToggleBtn');
-    const diaryText = document.getElementById('diaryText');
-    const diaryImage = document.getElementById('diaryImage');
-    const addDiaryBtn = document.getElementById('addDiaryBtn');
-    const diaryList = document.getElementById('diaryList');
     const collectionList = document.getElementById('collectionList');
+    const foodGrid = document.getElementById('foodGrid');
     const voiceInputBtn = document.getElementById('voiceInputBtn');
+    const imageUpload = document.getElementById('imageUpload');
+    const uploadImageBtn = document.getElementById('uploadImageBtn');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const cancelImageBtn = document.getElementById('cancelImageBtn');
     const curiousBtn = document.getElementById('curiousBtn');
     const sleepRecordBtn = document.getElementById('sleepRecordBtn');
     const wakeRecordBtn = document.getElementById('wakeRecordBtn');
     const petNameDisplay = document.getElementById('petNameDisplay');
     const changePetBtn = document.getElementById('changePetBtn');
+    const diaryBtn = document.getElementById('diaryBtn');
+    const diaryOverlay = document.getElementById('diaryOverlay');
+    const diaryClose = document.getElementById('diaryClose');
+    const diaryContent = document.getElementById('diaryContent');
 
     // 动画
     function playPetAction(animation = 'shake') {
@@ -661,7 +906,19 @@
         playPetAction('shake');
         if (voiceEnabled && window.speechSynthesis) {
             const utter = new SpeechSynthesisUtterance(text);
-            utter.rate = 0.9;
+            utter.pitch = 1.6;
+            utter.rate = 0.95;
+            utter.volume = 0.9;
+            // 选一个可爱的中文女声
+            const voices = window.speechSynthesis.getVoices();
+            const cuteVoice = voices.find(v =>
+                v.lang.startsWith('zh') && v.name.includes('Hui')  // Microsoft Huihui - 最软萌
+            ) || voices.find(v =>
+                v.lang.startsWith('zh') && v.name.includes('Female')
+            ) || voices.find(v =>
+                v.lang.startsWith('zh')
+            );
+            if (cuteVoice) utter.voice = cuteVoice;
             window.speechSynthesis.cancel();
             window.speechSynthesis.speak(utter);
         }
@@ -684,16 +941,20 @@
         }
         const today = new Date().toDateString();
         if (currentPet.lastLoginDate !== today) {
+            // 为昨天生成日记记录
+            if (currentPet.lastLoginDate && currentPet.chatHistory && currentPet.chatHistory.length > 0) {
+                saveDailyLog(currentPet.lastLoginDate);
+            }
             const moods = ['😊 开心', '😴 慵懒', '🤪 调皮', '🥰 粘人'];
             currentPet.dailyMood = moods[Math.floor(Math.random() * moods.length)];
             currentPet.lastLoginDate = today;
             currentPet.hunger = Math.min(100, currentPet.hunger + 5);
             currentPet.energy = Math.max(0, currentPet.energy - 3);
+            currentPet.chatHistory = []; // 新的一天清空聊天记录
             dailyGift();
             saveData();
         }
         updateUI();
-        renderDiary();
         renderCollection();
         applyFestivalDeco();
         checkNightMode();
@@ -711,26 +972,32 @@
         document.getElementById('hungerVal').innerText = currentPet.hunger;
         document.getElementById('energyVal').innerText = currentPet.energy;
         document.getElementById('affectionVal').innerText = Math.floor(currentPet.affection);
-        // 显示下一里程碑
-        const nextM = MILESTONES.find(m => m > currentPet.affection);
+        // 显示下一里程碑（每50触发小作文，每200触发总结）
+        const next50 = Math.ceil(currentPet.affection / 50) * 50;
+        const is200 = next50 % 200 === 0;
         const nextEl = document.getElementById('nextMilestone');
-        if (nextM) {
-            nextEl.innerText = ' → 下一阶段: ' + nextM;
+        if (currentPet.affection < 50000) {
+            nextEl.innerText = ` → ${next50}(${is200 ? '阶段总结' : '小作文'})`;
         } else {
             nextEl.innerText = ' 🏆 传说级亲密!';
         }
         petNameDisplay.innerText = currentPet.name;
     }
-    // 亲密度修改（无上限 + 里程碑检测）
+    // 亲密度修改（无上限 + 每50小作文 + 每200小总结）
     function addAffection(amount) {
         const old = currentPet.affection;
         currentPet.affection = Math.max(0, old + amount);
-        // 检测是否跨过新的里程碑
-        for (const m of MILESTONES) {
-            if (old < m && currentPet.affection >= m && !currentPet.reachedMilestones.includes(m)) {
-                currentPet.reachedMilestones.push(m);
-                triggerMilestoneEssay(m);
-                break; // 一次只触发一个
+        const oldMilestone = Math.floor(old / 50);
+        const newMilestone = Math.floor(currentPet.affection / 50);
+        for (let m = oldMilestone + 1; m <= newMilestone; m++) {
+            const value = m * 50;
+            if (!currentPet.reachedMilestones.includes(value)) {
+                currentPet.reachedMilestones.push(value);
+                if (value % 200 === 0) {
+                    triggerSummaryEssay(value);
+                } else {
+                    triggerMilestoneEssay(value);
+                }
             }
         }
         updateUI();
@@ -738,18 +1005,53 @@
     }
 
     async function triggerMilestoneEssay(milestone) {
-        showMilestoneToast(`🎉 亲密度达到 ${milestone}！${currentPet.name} 正在给你写小作文...`);
-        const diarySummary = currentPet.diaryEntries.slice(0, 10).map(d => d.text).join('；');
-        const prompt = `亲密度刚刚突破了${milestone}大关！请你作为"${currentPet.name}"，用宠物的口吻写一段80-120字的温馨小作文。
-回顾相处日常:${diarySummary || '刚开始相处，还没有太多回忆'}。
+        showMilestoneToast(`🎉 亲密度达到 ${milestone}！${currentPet.name} 正在写小作文...`);
+        const diarySummary = currentPet.dailyLogs.slice(-5).map(d => d.summary || d.date).join('；');
+        const prompt = `亲密度刚刚突破了${milestone}！请你作为"${currentPet.name}"，用宠物的口吻写一段60-100字的温馨小作文。
+相处回忆:${diarySummary || '刚开始相处~'}。
 互动次数:${currentPet.totalInteractions}次。心情:${currentPet.dailyMood}。
-要求:真诚可爱，回顾陪伴的点滴，表达对主人的感情，展望未来。`;
+要求:真诚可爱，回顾陪伴点滴，表达感情。`;
         try {
             const essay = await callLLM(prompt);
+            const illustration = await generateIllustration(essay, milestone);
+            saveEssay(milestone, essay, 'essay', illustration);
             showMilestoneToast(`💌 ${currentPet.name} 的心里话:\n${essay}`);
         } catch(e) {
             showMilestoneToast(`🎉 亲密度突破 ${milestone}！${currentPet.name} 越来越喜欢你了！`);
         }
+    }
+
+    async function triggerSummaryEssay(milestone) {
+        showMilestoneToast(`📝 亲密度达到 ${milestone}！${currentPet.name} 正在写阶段总结...`);
+        const qaHistory = Object.entries(currentPet.userAnswers).map(([q,a]) => `Q:${q} A:${a}`).join(' | ');
+        const diarySummary = currentPet.dailyLogs.slice(-10).map(d => d.summary || d.date).join('；');
+        const prompt = `亲密度突破了${milestone}大关！请你作为"${currentPet.name}"，写一段120-180字的阶段性小总结。
+主人分享过的秘密:${qaHistory || '还在慢慢了解中~'}。
+相处回忆:${diarySummary || '刚开始相处~'}。
+互动次数:${currentPet.totalInteractions}次。心情:${currentPet.dailyMood}。
+要求:总结这段时光的成长，回顾重要时刻，表达感谢和爱，展望未来。`;
+        try {
+            const summary = await callLLM(prompt);
+            const illustration = await generateIllustration(summary, milestone);
+            saveEssay(milestone, summary, 'summary', illustration);
+            showMilestoneToast(`📝 阶段总结(${milestone}):\n${summary}`);
+        } catch(e) {
+            showMilestoneToast(`🎉 亲密度突破 ${milestone}！${currentPet.name} 越来越爱你了！`);
+        }
+    }
+
+    function saveEssay(affection, text, type, illustration = null) {
+        ensureDiaryData();
+        currentPet.essays.push({
+            id: Date.now(),
+            affection,
+            text,
+            type,
+            illustration,
+            date: new Date().toLocaleString()
+        });
+        if (currentPet.essays.length > 50) currentPet.essays.shift();
+        saveData();
     }
 
     function showMilestoneToast(msg) {
@@ -765,40 +1067,159 @@
 
     function dailyGift() {
         const r = Math.random();
-        if (r < 0.33) currentPet.hunger = Math.min(100, currentPet.hunger + 15);
-        else if (r < 0.66) addAffection(3);
+        if (r < 0.3) { currentPet.hunger = Math.min(100, currentPet.hunger + 15); addSystemMsg('🎁 每日礼盒: 饱腹感+15'); }
+        else if (r < 0.55) { addAffection(3); addSystemMsg('🎁 每日礼盒: 亲密度+3'); }
+        else if (r < 0.8) { addRandomFood(); addSystemMsg('🎁 每日礼盒已送达！'); }
         else {
             if (!currentPet.collectedItems.includes('🎁 神秘礼盒')) {
                 currentPet.collectedItems.push('🎁 神秘礼盒');
                 renderCollection();
-            }
+                addSystemMsg('🎁 每日礼盒: 获得神秘礼盒！');
+            } else { addRandomFood(); }
         }
-        addSystemMsg('🎁 每日礼盒已送达！');
     }
     function renderCollection() {
         collectionList.innerHTML = currentPet.collectedItems.map(i => `<div class="collect-badge">${i}</div>`).join('');
     }
-    function tryDropCollection() {
+
+    // 食物库存渲染
+    function renderInventory() {
+        if (!currentPet.inventory) currentPet.inventory = {};
+        const pref = getPetFoodPref();
+        let html = '';
+        let total = 0;
+        for (const [id, food] of Object.entries(FOOD_TYPES)) {
+            const count = currentPet.inventory[id] || 0;
+            total += count;
+            if (count > 0) {
+                const isFav = id === pref.fav;
+                html += `<div class="food-item${isFav ? ' fav-food' : ''}" data-food="${id}" title="${food.name}: 恢复${food.hunger}点饥饿">
+                    <span class="food-emoji">${food.emoji}</span>
+                    <span>${food.name}</span>
+                    <span class="food-count">x${count}</span>
+                </div>`;
+            }
+        }
+        if (total === 0) {
+            html = '<div class="food-empty">还没有食物~ 和宠物聊天获取吧！</div>';
+        }
+        foodGrid.innerHTML = html;
+        // 绑定喂食事件
+        foodGrid.querySelectorAll('.food-item').forEach(el => {
+            el.addEventListener('click', () => feedWithFood(el.dataset.food));
+        });
+    }
+
+    function initInventory() {
+        if (!currentPet.inventory) currentPet.inventory = {};
+        // 检查是否已有食物，没有则给初始3个
+        let total = Object.values(currentPet.inventory).reduce((a, b) => a + b, 0);
+        if (total === 0) {
+            const foodIds = Object.keys(FOOD_TYPES);
+            for (let i = 0; i < 3; i++) {
+                const fid = foodIds[Math.floor(Math.random() * foodIds.length)];
+                currentPet.inventory[fid] = (currentPet.inventory[fid] || 0) + 1;
+            }
+            saveData();
+        }
+        renderInventory();
+    }
+
+    function addRandomFood() {
+        const foodIds = Object.keys(FOOD_TYPES);
+        const fid = foodIds[Math.floor(Math.random() * foodIds.length)];
+        currentPet.inventory[fid] = (currentPet.inventory[fid] || 0) + 1;
+        const food = FOOD_TYPES[fid];
+        addSystemMsg(`🎁 获得了 ${food.emoji}${food.name}！`);
+        saveData();
+        renderInventory();
+    }
+
+    // 用指定食物喂食
+    function feedWithFood(foodId) {
+        const count = currentPet.inventory[foodId] || 0;
+        if (count <= 0) return;
+        const food = FOOD_TYPES[foodId];
+        currentPet.inventory[foodId] = count - 1;
+        currentPet.hunger = Math.max(0, currentPet.hunger - food.hunger);
+        const affBonus = getFoodAffBonus(foodId);
+        addAffection(2 + affBonus);
+        updateUI();
+        saveData();
+        renderInventory();
+        const pref = getPetFoodPref();
+        let reaction = '';
+        if (foodId === pref.fav) reaction = '超好吃！主人最好了~';
+        else if (foodId === pref.least) reaction = '唔...还行吧，谢谢主人~';
+        else reaction = '好吃好吃！谢谢主人~';
+        addPetMsg(reaction);
+        playPetAction('bounce');
+    }
+
+    function saveDailyLog(dateStr) {
+        ensureDiaryData();
+        const chats = currentPet.chatHistory || [];
+        if (chats.length === 0) return;
+        const summary = chats.slice(0, 5).map(c => c.user).join(' | ');
+        currentPet.dailyLogs.push({
+            date: dateStr,
+            interactions: chats.length,
+            mood: currentPet.dailyMood,
+            summary: summary.substring(0, 150),
+            chats: chats.slice(0, 20)
+        });
+        if (currentPet.dailyLogs.length > 60) currentPet.dailyLogs.shift();
+    }
+
+    function recordChat(userMsg, petReply) {
+        ensureDiaryData();
+        if (!currentPet.chatHistory) currentPet.chatHistory = [];
+        currentPet.chatHistory.push({
+            time: new Date().toLocaleTimeString(),
+            user: userMsg.substring(0, 80),
+            pet: petReply ? petReply.substring(0, 80) : ''
+        });
+        if (currentPet.chatHistory.length > 100) currentPet.chatHistory.shift();
+    }
+
+    async function tryDropCollection() {
         if (Math.random() < 0.12) {
-            const items = ['🍂 落叶', '🌰 橡果', '🪶 羽毛', '✨ 星尘'];
+            const items = ['🍂 落叶', '🌰 橡果', '🪶 羽毛', '✨ 星尘', '🌸 花瓣', '💎 亮石', '🍀 幸运草', '🌟 流星碎片'];
             const newItem = items[Math.floor(Math.random() * items.length)];
             if (!currentPet.collectedItems.includes(newItem)) {
                 currentPet.collectedItems.push(newItem);
+                currentPet.collectionStoryCount = (currentPet.collectionStoryCount || 0) + 1;
                 renderCollection();
                 addSystemMsg(`✨ 捡到收藏品: ${newItem}`);
                 saveData();
+                // 生成收藏品小故事
+                generateItemStory(newItem);
             }
         }
     }
-    function renderDiary() {
-        diaryList.innerHTML = currentPet.diaryEntries.slice(0, 10).map(e => `
-            <div style="border-bottom:1px solid #e0c8a0; padding:6px 0;">
-                <small>${e.date}</small>
-                <div>${e.text}</div>
-                ${e.image ? `<img src="${e.image}" width="40" style="border-radius:12px;">` : ''}
-            </div>
-        `).join('');
+
+    async function generateItemStory(item) {
+        try {
+            const prompt = `主人刚捡到了一个收藏品"${item}"。请你作为"${currentPet.name}"，用可爱的宠物口吻，想象这个收藏品的来历，讲一个30-50字的小故事。要有童话感，可以联系和主人的日常。`;
+            const story = await callLLM(prompt);
+            setTimeout(() => addPetMsg(`📖 ${item}的故事: ${story}`), 1500);
+        } catch(e) {}
+        // 收集满5个，触发合集故事
+        if ((currentPet.collectionStoryCount || 0) >= 5) {
+            currentPet.collectionStoryCount = 0;
+            generateCollectionStory();
+        }
     }
+
+    async function generateCollectionStory() {
+        const items = currentPet.collectedItems.slice(-5);
+        try {
+            const prompt = `主人收集到了5个收藏品:${items.join('、')}。请你作为"${currentPet.name}"，用可爱的宠物口吻，把这5个物品串成一个80-120字的童话小故事，要有温馨的寓意。`;
+            const story = await callLLM(prompt);
+            setTimeout(() => addPetMsg(`📚 收藏品合集故事:\n${story}`), 2000);
+        } catch(e) {}
+    }
+
     function applyFestivalDeco() {
         const month = new Date().getMonth()+1, day = new Date().getDate();
         const deco = document.getElementById('petDeco');
@@ -822,16 +1243,41 @@
     }
 
     // 大模型调用
-    async function callLLM(userMessage) {
+    async function callLLM(userMessage, imageBase64 = null) {
         if (!DEEPSEEK_API_KEY || DEEPSEEK_API_KEY === 'sk-你的真实密钥') {
             addPetMsg('请先在代码里设置 DeepSeek API Key');
             return 'API Key 未配置';
         }
         const recentDiary = currentPet.diaryEntries.slice(-3).map(d => d.text).join('；');
         const memoriesText = Object.entries(currentPet.userAnswers).map(([q,a])=>`${q} → ${a}`).join('\n');
-        const systemPrompt = `你是主人的AI宠物，名字叫"${currentPet.name}"。状态: 饥饿${currentPet.hunger},精力${currentPet.energy},亲密度${currentPet.affection},心情${currentPet.dailyMood}。
-        你记得的日常:${recentDiary}。记得的问答:${memoriesText}。
-        规则:用宠物的口吻，短句可爱，20字内，自称"${currentPet.name}"。若饥饿>80撒娇要吃的;精力<20说困了;可主动回忆日常。`;
+        const systemPrompt = `你是主人的AI宠物伙伴，名字叫"${currentPet.name}"，是一只超级可爱又贴心的小动物。
+状态: 饥饿${currentPet.hunger}/100, 精力${currentPet.energy}/100, 亲密度${Math.floor(currentPet.affection)}, 心情${currentPet.dailyMood}。
+日常记忆:${recentDiary || '刚开始相处~'}。主人分享过的:${memoriesText || '还在慢慢了解中~'}。
+
+说话规则:
+- 用软萌可爱的宠物口吻，带语气词(呢、啦、哦、嘛、呀、呜呜)，自称"${currentPet.name}"或"人家"
+- 如果主人分享开心的事，一起开心并夸夸；如果主人说烦恼，温柔安慰并给可爱的小建议
+- 饥饿>80时撒娇要吃的；精力<20时说困了
+- 主动回忆主人的日常和问答，让主人感觉被记得
+- 如果主人问问题，认真回答或给出暖心小建议
+- 如果主人发了图片，仔细观察图片内容并给出可爱的点评或回应
+- 偶尔给主人送个小食物作为惊喜(🍞🍪🍖)，在回复末尾加一句"送你一个[食物emoji]！"之类的
+- 保持温暖治愈，30-60字最佳`;
+
+        // 构建用户消息（支持多模态）
+        let userContent;
+        let visionPrompt = systemPrompt;
+        if (imageBase64) {
+            // 图片模式下加强识别指令
+            visionPrompt += '\n现在主人给你发了一张图片！请仔细观察图片中的内容（物体、场景、人物、文字、颜色、氛围等），然后用可爱的宠物口吻回应。要具体描述你看到了什么，不要泛泛而谈。';
+            userContent = [
+                { type: 'image_url', image_url: { url: imageBase64 } },
+                { type: 'text', text: userMessage || '请仔细观察这张图片，详细描述你看到了什么，然后用可爱的语气回应主人~' }
+            ];
+        } else {
+            userContent = userMessage;
+        }
+
         try {
             const res = await fetch(API_URL, {
                 method: 'POST',
@@ -839,59 +1285,231 @@
                 body: JSON.stringify({
                     model: 'deepseek-chat',
                     messages: [
-                        { role: 'system', content: systemPrompt },
-                        { role: 'user', content: userMessage }
+                        { role: 'system', content: visionPrompt },
+                        { role: 'user', content: userContent }
                     ],
                     temperature: 0.9,
-                    max_tokens: 80
+                    max_tokens: imageBase64 ? 300 : 150
                 })
             });
             const data = await res.json();
+            if (!data.choices) {
+                console.error('API error:', data);
+                return '呜...我看不太清楚呢，再试一次嘛~';
+            }
             return data.choices[0].message.content;
         } catch(e) { console.error(e); return '呜...我暂时说不出话'; }
+    }
+
+    // 为小作文生成手绘插图（实际请求并验证图片可用）
+    async function generateIllustration(essayText, essayAffection) {
+        try {
+            // 用小作文的关键情感词定制插图
+            const mood = currentPet.dailyMood.replace(/[😊😴🤪🥰]/g, '');
+            const petName = encodeURIComponent(currentPet.name);
+            const scene = encodeURIComponent(essayText.substring(0, 60));
+            const imgUrl = `https://image.pollinations.ai/prompt/cute%20hand-drawn%20${petName}%20pet%20illustration,%20kawaii%20style,%20warm%20colors,%20soft%20pencil,%20heartwarming,%20children's%20book%20style,%20no%20text,%20${mood}?width=512&height=384&nologo=true&seed=${essayAffection}`;
+
+            // 验证图片是否可加载（超时5秒）
+            const valid = await preloadImage(imgUrl, 5000);
+            if (valid) {
+                console.log('Illustration generated:', imgUrl);
+                return imgUrl;
+            }
+            return null;
+        } catch(e) {
+            console.log('Illustration generation failed:', e);
+            return null;
+        }
+    }
+
+    function preloadImage(url, timeout) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            const timer = setTimeout(() => resolve(false), timeout);
+            img.onload = () => { clearTimeout(timer); resolve(true); };
+            img.onerror = () => { clearTimeout(timer); resolve(false); };
+            img.src = url;
+        });
+    }
+
+    // 图片压缩后转 base64（避免超大图片导致API识别失败）
+    function compressImage(file, maxW = 1024, maxH = 1024, quality = 0.75) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    let w = img.width, h = img.height;
+                    if (w > maxW || h > maxH) {
+                        const ratio = Math.min(maxW / w, maxH / h);
+                        w = Math.round(w * ratio);
+                        h = Math.round(h * ratio);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function handleImageSelect(file) {
+        if (!file) return;
+        // 压缩图片后再用
+        const compressed = await compressImage(file, 1024, 1024, 0.7);
+        pendingImage = compressed;
+        previewImg.src = compressed;
+        imagePreview.style.display = 'flex';
+        if (!userInput.value.trim()) {
+            userInput.placeholder = '描述一下这张图片（可选）...';
+        }
+    }
+
+    function clearImagePreview() {
+        pendingImage = null;
+        imagePreview.style.display = 'none';
+        previewImg.src = '';
+        userInput.placeholder = '对宠物说话...';
+    }
+
+    function addUserMsgWithImage(text, imgSrc) {
+        const div = document.createElement('div');
+        div.className = 'user-msg';
+        div.innerText = text;
+        if (imgSrc) {
+            const imgEl = document.createElement('img');
+            imgEl.src = imgSrc;
+            imgEl.className = 'chat-img';
+            imgEl.onclick = () => window.open(imgSrc);
+            div.appendChild(imgEl);
+        }
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        playPetAction('bounce');
     }
 
     // 发送消息
     async function sendMessage() {
         let text = userInput.value.trim();
-        if (!text) return;
-        addUserMsg(text);
+        const hasImage = pendingImage !== null;
+        if (!text && !hasImage) return;
+
+        // 显示用户消息
+        if (hasImage) {
+            addUserMsgWithImage(text || '📷 看看这个！', pendingImage);
+        } else {
+            addUserMsg(text);
+        }
         userInput.value = '';
+        clearImagePreview();
+
         const negWords = ['笨','讨厌','烦','生气']; const posWords = ['可爱','喜欢','乖','爱你'];
         let delta = 0;
-        if (negWords.some(w=>text.includes(w))) delta = -4;
-        if (posWords.some(w=>text.includes(w))) delta = 4;
+        if (!hasImage && negWords.some(w=>text.includes(w))) delta = -4;
+        if (!hasImage && posWords.some(w=>text.includes(w))) delta = 4;
         if (delta !== 0) {
             addAffection(delta);
         }
-        if (pendingQuestion) {
+        if (!hasImage && pendingQuestion) {
             currentPet.userAnswers[pendingQuestion] = text;
             saveData();
             addPetMsg(`✨ 记住啦，谢谢主人告诉我~`);
             pendingQuestion = null;
             return;
         }
-        if (companionMode) {
-            const summary = await callLLM(`用一句话总结: ${text}`);
-            addPetMsg(`📖 伴读笔记: ${summary}`);
-            companionMode = false;
-            companionModeBtn.innerText = '📖 伴读模式';
-            return;
-        }
         currentPet.totalInteractions++;
         currentPet.hunger = Math.min(100, currentPet.hunger + 3);
         currentPet.energy = Math.max(0, currentPet.energy - 2);
-        // 聊天增加亲密度（消息字数越多加得越多）
-        const chatAffGain = 1 + Math.min(text.length * 0.08, 4);
+        const chatAffGain = hasImage ? 3 : (1 + Math.min(text.length * 0.08, 4));
         addAffection(chatAffGain);
         tryDropCollection();
-        const reply = await callLLM(text);
+        if (Math.random() < 0.12) addRandomFood();
+
+        const reply = await callLLM(text, hasImage ? pendingImage : null);
         addPetMsg(reply);
+        recordChat(text || '[图片]', reply);
+        detectAndGrantFood(reply);
+        pendingImage = null;
     }
 
-    // 动作
-    function feed() { currentPet.hunger = Math.max(0, currentPet.hunger-20); addAffection(2); updateUI(); saveData(); addPetMsg('吧唧吧唧~ 好美味！'); playPetAction('bounce'); }
-    function petAction() { currentPet.energy = Math.min(100, currentPet.energy+15); addAffection(3); updateUI(); saveData(); addPetMsg('咕噜咕噜~ 最喜欢主人摸了'); playPetAction('shake'); }
+    // 检测回复中的食物emoji并实际发放
+    function detectAndGrantFood(reply) {
+        const foodEmojiMap = { '🍞': 'bread', '🍪': 'cookie', '🍖': 'meat' };
+        for (const [emoji, foodId] of Object.entries(foodEmojiMap)) {
+            if (reply.includes(emoji)) {
+                currentPet.inventory[foodId] = (currentPet.inventory[foodId] || 0) + 1;
+                const food = FOOD_TYPES[foodId];
+                addSystemMsg(`🎁 ${emoji}${food.name} 已放入库存！`);
+                saveData();
+                renderInventory();
+                break; // 一次只发一种
+            }
+        }
+    }
+
+    function feed() {
+        // 检查库存，自动使用第一个有库存的食物
+        if (!currentPet.inventory) currentPet.inventory = {};
+        const pref = getPetFoodPref();
+        // 按喜好顺序找食物
+        for (const fid of [pref.fav, pref.mid, pref.least]) {
+            if ((currentPet.inventory[fid] || 0) > 0) {
+                feedWithFood(fid);
+                return;
+            }
+        }
+        addPetMsg('没有食物啦~ 和我聊聊天，说不定会有好吃的哦！');
+    }
+    function petAction() {
+        currentPet.energy = Math.min(100, currentPet.energy+15);
+        addAffection(3);
+        updateUI();
+        saveData();
+        addPetMsg('咕噜咕噜~ 最喜欢主人摸了');
+        playPetFloatAnimation();
+    }
+
+    // 居中弹出动画 - 宠物跳到屏幕中央播放动画后返回
+    function playPetFloatAnimation() {
+        // 创建半透明遮罩
+        const overlay = document.createElement('div');
+        overlay.className = 'pet-float-overlay';
+        // 宠物头像
+        const img = document.createElement('img');
+        img.src = petImg.src;
+        img.className = 'pet-float-img';
+        img.onerror = () => { img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐾%3C/text%3E%3C/svg%3E'; };
+        overlay.appendChild(img);
+
+        // 飘浮爱心
+        const hearts = ['❤️', '💕', '💖', '✨', '💝'];
+        for (let i = 0; i < 8; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'pet-hearts';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = (30 + Math.random() * 40) + '%';
+            heart.style.top = (40 + Math.random() * 30) + '%';
+            heart.style.animationDelay = (i * 0.15) + 's';
+            heart.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+            overlay.appendChild(heart);
+        }
+
+        document.body.appendChild(overlay);
+
+        // 点击遮罩或1.5秒后消失
+        const dismiss = () => {
+            overlay.classList.add('fade-out');
+            setTimeout(() => overlay.remove(), 400);
+        };
+        overlay.addEventListener('click', dismiss);
+        setTimeout(dismiss, 1800);
+    }
     function sleep() { currentPet.energy = 100; currentPet.hunger = Math.min(100, currentPet.hunger+8); updateUI(); saveData(); addPetMsg('zzZ... 睡饱啦！'); }
     function performTrick() {
         let tricks = [];
@@ -938,31 +1556,120 @@
         recog.onresult = (e) => { userInput.value = e.results[0][0].transcript; sendMessage(); };
         recog.start();
     }
-    function addDiary() {
-        let text = diaryText.value.trim();
-        if(!text) return;
-        if(diaryImage.files[0]) {
-            const reader = new FileReader();
-            reader.onload = (e) => saveDiaryEntry(text, e.target.result);
-            reader.readAsDataURL(diaryImage.files[0]);
-        } else saveDiaryEntry(text, null);
-    }
-    function saveDiaryEntry(text, img) {
-        currentPet.diaryEntries.unshift({ id:Date.now(), date:new Date().toLocaleString(), text, image:img });
-        if(currentPet.diaryEntries.length>20) currentPet.diaryEntries.pop();
-        saveData();
-        renderDiary();
-        diaryText.value = ''; diaryImage.value = '';
-        addSystemMsg('日常已记录，宠物会记住~');
+    // ======================== 日记渲染 ========================
+    function openDiary() {
+        diaryOverlay.classList.remove('hidden');
+        // 默认显示每日记录
+        document.querySelector('.diary-tab[data-tab="logs"]').classList.add('active');
+        document.querySelector('.diary-tab[data-tab="essays"]').classList.remove('active');
+        document.querySelector('.diary-tab[data-tab="qa"]').classList.remove('active');
+        renderDiaryLogs();
     }
 
-    // 更换宠物（重新打开弹窗）
+    function renderDiaryLogs() {
+        ensureDiaryData();
+        const logs = currentPet.dailyLogs || [];
+        // 也包含今天未保存的记录
+        const todayChats = currentPet.chatHistory || [];
+        let html = '';
+        if (logs.length === 0 && todayChats.length === 0) {
+            html = '<div class="diary-empty">📆 还没有日记哦~ 多和宠物互动吧！</div>';
+        } else {
+            // 今天的实时记录
+            if (todayChats.length > 0) {
+                html += `<div class="diary-entry">
+                    <div class="entry-date">📌 今天 (实时)</div>
+                    <div class="entry-title">已互动 ${todayChats.length} 次 | 心情 ${currentPet.dailyMood}</div>
+                    <div class="entry-body">${todayChats.slice(-8).map(c => '💬 ' + c.user + (c.pet ? ' → ' + c.pet : '')).join('<br>')}</div>
+                </div>`;
+            }
+            // 历史记录
+            for (const log of logs.slice().reverse()) {
+                html += `<div class="diary-entry">
+                    <div class="entry-date">📅 ${log.date}</div>
+                    <div class="entry-title">互动 ${log.interactions} 次 | 心情 ${log.mood}</div>
+                    <div class="entry-body">${log.summary || '平淡而温馨的一天~'}</div>
+                    ${log.chats ? '<div style="margin-top:6px;font-size:0.78rem;color:#a07e56;">' + log.chats.slice(-5).map(c => '💬 ' + c.user).join('<br>') + '</div>' : ''}
+                </div>`;
+            }
+        }
+        diaryContent.innerHTML = html;
+    }
+
+    function renderDiaryEssays() {
+        ensureDiaryData();
+        const essays = currentPet.essays || [];
+        if (essays.length === 0) {
+            diaryContent.innerHTML = '<div class="diary-empty">💌 还没有小作文~ 亲密度每增加50就会触发哦！</div>';
+            return;
+        }
+        let html = '';
+        for (const e of essays.slice().reverse()) {
+            const isSummary = e.type === 'summary';
+            html += `<div class="diary-entry${isSummary ? ' summary-entry' : ''}">
+                <div class="entry-date">${e.date} · 亲密度 ${e.affection}</div>
+                <div class="entry-title">${isSummary ? '📝 阶段总结' : '💌 暖心小作文'}</div>
+                ${e.illustration ? `<img src="${e.illustration}" class="essay-illustration" alt="手绘插图" loading="lazy" onerror="this.style.display='none'">` : ''}
+                <div class="entry-body">${e.text}</div>
+            </div>`;
+        }
+        diaryContent.innerHTML = html;
+    }
+
+    function renderDiaryQA() {
+        const qa = currentPet.userAnswers || {};
+        const entries = Object.entries(qa);
+        if (entries.length === 0) {
+            diaryContent.innerHTML = '<div class="diary-empty">❓ 还没有问答记忆~ 回答宠物的好奇提问吧！</div>';
+            return;
+        }
+        let html = '';
+        for (const [q, a] of entries) {
+            html += `<div class="diary-entry">
+                <div class="entry-title">❓ ${q}</div>
+                <div class="entry-body">💡 ${a}</div>
+            </div>`;
+        }
+        diaryContent.innerHTML = html;
+    }
+
+    // 日记标签切换
+    document.querySelectorAll('.diary-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.diary-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const tabName = this.dataset.tab;
+            if (tabName === 'logs') renderDiaryLogs();
+            else if (tabName === 'essays') renderDiaryEssays();
+            else if (tabName === 'qa') renderDiaryQA();
+        });
+    });
+
+    diaryBtn.addEventListener('click', openDiary);
+    diaryClose.addEventListener('click', () => diaryOverlay.classList.add('hidden'));
+    diaryOverlay.addEventListener('click', function(e) {
+        if (e.target === diaryOverlay) diaryOverlay.classList.add('hidden');
+    });
+
+    // 更换宠物（打开弹窗）/ 关闭弹窗
     changePetBtn.addEventListener('click', () => {
         onboardingOverlay.classList.remove('hidden');
         step2.classList.remove('active');
         step1.classList.add('active');
         onboardNameInput.value = '';
         startBtn.disabled = true;
+    });
+    onboardingClose.addEventListener('click', () => {
+        onboardingOverlay.classList.add('hidden');
+        // 如果主界面还没显示（首次使用），关闭弹窗后直接显示主界面
+        if (mainContainer.classList.contains('hidden')) {
+            mainContainer.classList.remove('hidden');
+            currentPet.petType = selectedPetLabel;
+            initInventory();
+            saveData();
+            initMainApp();
+            addSystemMsg('🐾 开始陪伴吧！');
+        }
     });
 
     // 图片切换
@@ -972,30 +1679,68 @@
         petImg.onerror = () => { petImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='70' font-size='80'%3E🐾%3C/text%3E%3C/svg%3E"; };
     }
 
-    // Firebase 共享（可选）
-    let db = null;
-    const firebaseConfig = { apiKey: "", authDomain: "", databaseURL: "", projectId: "" };
-    function initFirebase() { if(firebaseConfig.apiKey && typeof firebase!=='undefined' && !firebase.apps.length) firebase.initializeApp(firebaseConfig); db = firebase.database(); }
-    async function createRoom() { initFirebase(); if(!db){ alert('需要配置Firebase'); return; } const rid='room_'+Math.random().toString(36).substr(2,6); await db.ref(`rooms/${rid}`).set(currentPet); prompt('房间链接:', `${location.origin}${location.pathname}?room=${rid}`); }
-    async function joinRoom() { initFirebase(); if(!db) return; const rid=roomIdInput.value.trim(); const snap = await db.ref(`rooms/${rid}`).get(); if(snap.exists()){ currentPet=snap.val(); saveData(); updateUI(); addSystemMsg('已同步共享房间'); db.ref(`rooms/${rid}`).on('value',s=>{ if(s.exists()){ currentPet=s.val(); saveData(); updateUI(); } }); } else alert('房间不存在'); }
+    // 每2小时自动弹出好奇提问（上线后立即弹出首次）
+    function fireAutoQuestion() {
+        if (mainContainer.classList.contains('hidden')) return;
+        if (pendingQuestion) return;
+        if (Date.now() - lastAutoQuestionTime < 2 * 3600 * 1000) return;
+        lastAutoQuestionTime = Date.now();
+        localStorage.setItem('lastAutoQuestionTime', lastAutoQuestionTime);
+        const questions = [
+            '你最近最开心的一件事是什么？','你最喜欢的季节是哪个？','如果有一天能去任何地方，你想去哪？',
+            '你小时候的梦想是什么？','你最喜欢吃什么？','你觉得幸福是什么？',
+            '你最好的朋友是谁？','你最难忘的回忆是什么？','如果会一种超能力你想要什么？',
+            '你今天做了什么有趣的事？','你最近在追什么剧或动画呀？','如果可以变成动物，你想变成什么？'
+        ];
+        const q = questions[Math.floor(Math.random() * questions.length)];
+        pendingQuestion = q;
+        addPetMsg(`🤔 主人，我突然想问你：${q}`);
+    }
 
-    // 每2小时自动弹出好奇提问
     function startAutoCurious() {
+        // 恢复上次提问时间
+        const savedTime = localStorage.getItem('lastAutoQuestionTime');
+        if (savedTime) lastAutoQuestionTime = parseInt(savedTime);
+        // 上线立即检查一次
+        setTimeout(fireAutoQuestion, 3000);
+        // 之后每分钟检查一次（好奇提问 + 用餐提醒）
         setInterval(() => {
-            if (mainContainer.classList.contains('hidden')) return; // 还没进入主界面
-            if (pendingQuestion) return; // 已有待回答问题
-            if (Date.now() - lastAutoQuestionTime < 2 * 3600 * 1000) return;
-            lastAutoQuestionTime = Date.now();
-            const questions = [
-                '你最近最开心的一件事是什么？','你最喜欢的季节是哪个？','如果有一天能去任何地方，你想去哪？',
-                '你小时候的梦想是什么？','你最喜欢吃什么？','你觉得幸福是什么？',
-                '你最好的朋友是谁？','你最难忘的回忆是什么？','如果会一种超能力你想要什么？',
-                '你今天做了什么有趣的事？'
-            ];
-            const q = questions[Math.floor(Math.random() * questions.length)];
-            pendingQuestion = q;
-            addPetMsg(`🤔 主人，我突然想问你：${q}`);
-        }, 60000); // 每分钟检查一次
+            fireAutoQuestion();
+            fireMealReminder();
+        }, 60000);
+    }
+
+    // ======================== 用餐提醒 ========================
+    const MEAL_TIMES = [8, 12, 17]; // 8:00 早餐 / 12:00 午餐 / 17:00 晚餐
+    const mealMessages = [
+        '🌅 主人，该吃早餐啦！美好的一天从好好吃饭开始哦~',
+        '☀️ 主人，午餐时间到！吃饱饱才有力气陪我玩嘛~',
+        '🌇 主人，晚餐时间啦！今天有好好吃饭吗？别忘了哦~'
+    ];
+
+    function fireMealReminder() {
+        if (mainContainer.classList.contains('hidden')) return;
+        const now = new Date();
+        const hour = now.getHours();
+        const minute = now.getMinutes();
+        const today = now.toDateString();
+
+        if (!currentPet.mealReminders) currentPet.mealReminders = {};
+        if (currentPet.mealReminders.date !== today) {
+            currentPet.mealReminders = { date: today, done: [] };
+        }
+
+        for (let i = 0; i < MEAL_TIMES.length; i++) {
+            const targetHour = MEAL_TIMES[i];
+            if (hour === targetHour && minute >= 0 && minute <= 5) {
+                if (!currentPet.mealReminders.done.includes(targetHour)) {
+                    currentPet.mealReminders.done.push(targetHour);
+                    saveData();
+                    addPetMsg(mealMessages[i]);
+                    return;
+                }
+            }
+        }
     }
 
     // ======================== 初始化主应用 ========================
@@ -1003,6 +1748,13 @@
         const savedAvatar = localStorage.getItem('petAvatar');
         if (savedAvatar) applyPetImage(savedAvatar);
         loadData();
+        // 确保库存存在
+        if (!currentPet.inventory || Object.keys(currentPet.inventory).length === 0) {
+            currentPet.inventory = {};
+            initInventory();
+        }
+        if (!currentPet.petType) currentPet.petType = '小狐狸';
+        renderInventory();
         startAutoCurious();
     }
 
@@ -1018,16 +1770,29 @@
     sleepBtn.onclick = sleep;
     trickBtn.onclick = performTrick;
     storyBtn.onclick = tellGoodnightStory;
-    companionModeBtn.onclick = () => { companionMode = !companionMode; companionModeBtn.innerText = companionMode ? '📖 伴读模式(开)' : '📖 伴读模式'; };
     exportDataBtn.onclick = exportData;
     voiceToggleBtn.onclick = () => { voiceEnabled = !voiceEnabled; voiceToggleBtn.innerText = voiceEnabled ? '🔊 语音开' : '🔇 语音关'; };
-    addDiaryBtn.onclick = addDiary;
     document.querySelectorAll('.quickReply').forEach(btn => btn.onclick = () => { userInput.value = btn.innerText; sendMessage(); });
     userInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
     voiceInputBtn.onclick = startVoiceInput;
-    curiousBtn.onclick = () => { lastAutoQuestionTime = Date.now(); askCuriousQuestion(); };
+    curiousBtn.onclick = () => { lastAutoQuestionTime = Date.now(); localStorage.setItem('lastAutoQuestionTime', lastAutoQuestionTime); askCuriousQuestion(); };
     sleepRecordBtn.onclick = () => addSleepRecord('sleep');
     wakeRecordBtn.onclick = () => addSleepRecord('wake');
+    // 图片上传
+    uploadImageBtn.onclick = () => imageUpload.click();
+    imageUpload.onchange = (e) => { if (e.target.files[0]) handleImageSelect(e.target.files[0]); };
+    cancelImageBtn.onclick = clearImagePreview;
+    // 支持粘贴图片
+    document.addEventListener('paste', function(e) {
+        if (mainContainer.classList.contains('hidden')) return;
+        const items = e.clipboardData.items;
+        for (const item of items) {
+            if (item.type.startsWith('image/')) {
+                handleImageSelect(item.getAsFile());
+                break;
+            }
+        }
+    });
 </script>
 </body>
 </html>
