@@ -358,7 +358,83 @@
         }
         .quick-replies { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
         .collection-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .collect-badge { background: #f5e2c1; border-radius: 40px; padding: 4px 12px; font-size: 0.8rem; }
+        .collect-badge { background: #f5e2c1; border-radius: 40px; padding: 4px 12px; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .collect-badge:hover { background: #ffe1b9; transform: scale(0.96); }
+
+        /* 收藏品故事弹窗 */
+        .story-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .story-card {
+            background: #fffdf7;
+            border-radius: 28px;
+            padding: 32px 28px;
+            max-width: 420px;
+            width: 88%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        .story-card .story-item-emoji { font-size: 3rem; margin-bottom: 8px; }
+        .story-card .story-item-name { font-size: 1.2rem; font-weight: 700; color: #6b4a2c; margin-bottom: 4px; }
+        .story-card .story-date { font-size: 0.7rem; color: #b09a7c; margin-bottom: 12px; }
+        .story-card .story-body { font-size: 0.95rem; color: #5a3e2b; line-height: 1.6; white-space: pre-line; }
+        .story-close { margin-top: 16px; }
+
+        /* 找球小游戏 */
+        .game-ball {
+            position: fixed;
+            z-index: 3000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            animation: ballPulse 0.8s ease-in-out infinite;
+            transition: transform 0.1s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+        }
+        .game-ball:hover { transform: scale(1.2) !important; }
+        @keyframes ballPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+            50% { transform: scale(1.15); box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
+        }
+        .game-timer {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            z-index: 3001;
+            animation: fadeIn 0.3s ease;
+        }
+        .game-result {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3001;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            animation: cardIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            pointer-events: none;
+        }
 
         /* 食物库存 */
         .food-inventory { margin-top: 16px; }
@@ -425,6 +501,40 @@
             0%   { opacity: 1; transform: translateY(0) scale(0.5); }
             50%  { opacity: 1; transform: translateY(-60px) scale(1.3); }
             100% { opacity: 0; transform: translateY(-120px) scale(0.8); }
+        }
+        /* 表演动作动画 */
+        .pet-trick-img.spin { animation: trickSpin 1.2s ease-in-out; }
+        @keyframes trickSpin {
+            0%   { transform: scale(0.3) rotate(0deg); opacity: 0; }
+            50%  { transform: scale(1.1) rotate(360deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+        .pet-trick-img.dance { animation: trickDance 1.2s cubic-bezier(0.34, 1.2, 0.64, 1); }
+        @keyframes trickDance {
+            0%   { transform: scale(0.3) translateY(0); opacity: 0; }
+            30%  { transform: scale(1) translateY(-30px); }
+            50%  { transform: scale(1.1) translateY(0); }
+            70%  { transform: scale(1) translateY(-20px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .pet-trick-img.heart { animation: trickHeart 1.2s cubic-bezier(0.34, 1.2, 0.64, 1); }
+        @keyframes trickHeart {
+            0%   { transform: scale(0.2); opacity: 0; }
+            60%  { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .trick-label {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            animation: fadeIn 0.5s 0.3s ease both;
         }
 
         /* ========== 日记弹窗 ========== */
@@ -595,6 +705,7 @@
             <div class="stat"><span>⚡ 精力</span><progress id="energyBar" value="70" max="100"></progress><span id="energyVal">70</span></div>
             <div class="stat"><span>❤️ 亲密度</span><span id="affectionVal" style="font-weight:700; color:#c77d3a;">0</span><span id="nextMilestone" style="font-size:0.7rem; color:#b09a7c;"></span></div>
             <div class="stat"><span>🎭 今日心情</span><span id="dailyMood">😊 开心</span></div>
+            <div class="stat"><span>💟 心情指数</span><progress id="moodBar" value="60" max="100"></progress><span id="moodVal">60</span></div>
             <div class="stat"><span>📆 互动次数</span><span id="totalInteractions">0</span></div>
         </div>
         <div class="quick-actions">
@@ -605,6 +716,7 @@
             <button id="sleepRecordBtn">😴 记录睡觉</button><button id="wakeRecordBtn">🌞 记录起床</button>
             <button id="changePetBtn">🔄 更换宠物</button>
             <button id="diaryBtn" style="background:#f0a040;">📔 宠物日记</button>
+            <button id="gameBtn" style="background:#e05880;">🎮 找球游戏</button>
         </div>
         <div class="food-inventory">
             <h3>🍱 食物库存</h3>
@@ -655,12 +767,14 @@
     let currentPet = {
         name: '小狐狸',
         petType: '小狐狸',
-        hunger: 50,
+        hunger: 30,
         energy: 70,
         affection: 0,
+        moodIndex: 60,
         totalInteractions: 0,
         lastLoginDate: '',
-        dailyMood: '开心',
+        lastInteractionTime: Date.now(),
+        dailyMood: '😊 开心',
         unlockedTricks: [],
         collectedItems: [],
         diaryEntries: [],
@@ -669,13 +783,18 @@
         reachedMilestones: [],
         inventory: {},
         mealReminders: {},
-        collectionStoryCount: 0
+        collectionStoryCount: 0,
+        standbyMode: false
     };
     let voiceEnabled = true;
-    // 预加载语音列表
     if (window.speechSynthesis) window.speechSynthesis.getVoices();
     window.speechSynthesis?.addEventListener('voiceschanged', () => window.speechSynthesis.getVoices());
     let pendingQuestion = null;
+    const HUNGER_PER_HOUR = 4;       // 每小时饥饿+4
+    const STANDBY_THRESHOLD = 80;    // 饥饿≥80进入待机
+    const LOW_HUNGER_THRESHOLD = 50; // 饥饿≥50兴致降低
+    const MOOD_IDLE_HOURS = 8;       // 8小时未互动心情降低
+    const MOOD_IDLE_DECAY = 8;       // 每次心情-8
     let pendingImage = null; // base64 图片待发送
     let selectedPetSrc = 'assets/fox.svg';
     let selectedPetLabel = '小狐狸';
@@ -854,6 +973,8 @@
     const energyBar = document.getElementById('energyBar');
     const totalInteractionsSpan = document.getElementById('totalInteractions');
     const dailyMoodSpan = document.getElementById('dailyMood');
+    const moodBar = document.getElementById('moodBar');
+    const moodVal = document.getElementById('moodVal');
     const chatLog = document.getElementById('chatLog');
     const userInput = document.getElementById('userInput');
     const sendBtn = document.getElementById('sendBtn');
@@ -878,6 +999,7 @@
     const petNameDisplay = document.getElementById('petNameDisplay');
     const changePetBtn = document.getElementById('changePetBtn');
     const diaryBtn = document.getElementById('diaryBtn');
+    const gameBtn = document.getElementById('gameBtn');
     const diaryOverlay = document.getElementById('diaryOverlay');
     const diaryClose = document.getElementById('diaryClose');
     const diaryContent = document.getElementById('diaryContent');
@@ -941,19 +1063,30 @@
         }
         const today = new Date().toDateString();
         if (currentPet.lastLoginDate !== today) {
-            // 为昨天生成日记记录
-            if (currentPet.lastLoginDate && currentPet.chatHistory && currentPet.chatHistory.length > 0) {
+            // 保存昨天的日记（有聊天记录就存，没有就生成"不开心"总结）
+            if (currentPet.lastLoginDate) {
                 saveDailyLog(currentPet.lastLoginDate);
             }
-            const moods = ['😊 开心', '😴 慵懒', '🤪 调皮', '🥰 粘人'];
-            currentPet.dailyMood = moods[Math.floor(Math.random() * moods.length)];
+            // 补全空白天数（有一天或多天没互动）
+            if (currentPet.lastLoginDate) {
+                const lastDate = new Date(currentPet.lastLoginDate);
+                const todayDate = new Date(today);
+                const gapDays = Math.floor((todayDate - lastDate) / (1000 * 3600 * 24));
+                // 从 lastDate+1 到 today-1 的空白天
+                for (let d = 1; d < gapDays; d++) {
+                    const skipDate = new Date(lastDate);
+                    skipDate.setDate(skipDate.getDate() + d);
+                    saveEmptyDayLog(skipDate.toDateString());
+                }
+            }
             currentPet.lastLoginDate = today;
-            currentPet.hunger = Math.min(100, currentPet.hunger + 5);
             currentPet.energy = Math.max(0, currentPet.energy - 3);
-            currentPet.chatHistory = []; // 新的一天清空聊天记录
+            currentPet.chatHistory = [];
             dailyGift();
             saveData();
         }
+        // 应用离线饥饿增长 + 心情衰减
+        applyOfflineChanges();
         updateUI();
         renderCollection();
         applyFestivalDeco();
@@ -969,6 +1102,8 @@
         energyBar.value = currentPet.energy;
         totalInteractionsSpan.innerText = currentPet.totalInteractions;
         dailyMoodSpan.innerText = currentPet.dailyMood;
+        moodBar.value = currentPet.moodIndex || 50;
+        moodVal.innerText = currentPet.moodIndex || 50;
         document.getElementById('hungerVal').innerText = currentPet.hunger;
         document.getElementById('energyVal').innerText = currentPet.energy;
         document.getElementById('affectionVal').innerText = Math.floor(currentPet.affection);
@@ -983,10 +1118,78 @@
         }
         petNameDisplay.innerText = currentPet.name;
     }
-    // 亲密度修改（无上限 + 每50小作文 + 每200小总结）
+    // ==================== 心情 & 饥饿机制 ====================
+    function getMoodLabel(idx) {
+        if (idx >= 85) return '🥰 超开心';
+        if (idx >= 65) return '😊 开心';
+        if (idx >= 45) return '😐 平静';
+        if (idx >= 25) return '😔 低落';
+        return '💔 难过';
+    }
+
+    function getMoodMultiplier() {
+        const m = currentPet.moodIndex || 50;
+        if (m >= 85) return 1.6;
+        if (m >= 65) return 1.3;
+        if (m >= 45) return 1.0;
+        if (m >= 25) return 0.7;
+        return 0.4;
+    }
+
+    function recordInteraction(type = 'chat') {
+        const boosts = { chat: 2, pet: 5, feed: 3, trick: 3, story: 2, sleep: 2 };
+        const boost = boosts[type] || 2;
+        currentPet.moodIndex = Math.min(100, (currentPet.moodIndex || 50) + boost);
+        currentPet.lastInteractionTime = Date.now();
+        currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+        currentPet.standbyMode = false;
+    }
+
+    // 计算离线期间饥饿增长 + 心情衰减
+    function applyOfflineChanges() {
+        const now = Date.now();
+        const lastTime = currentPet.lastInteractionTime || now;
+        const elapsedHours = (now - lastTime) / (1000 * 3600);
+
+        // 饥饿增长
+        const hungerGain = Math.floor(elapsedHours * HUNGER_PER_HOUR);
+        if (hungerGain > 0) {
+            currentPet.hunger = Math.min(100, currentPet.hunger + hungerGain);
+        }
+
+        // 心情衰减：每8小时降低
+        if (elapsedHours >= MOOD_IDLE_HOURS) {
+            const decayCount = Math.floor(elapsedHours / MOOD_IDLE_HOURS);
+            currentPet.moodIndex = Math.max(0, (currentPet.moodIndex || 50) - MOOD_IDLE_DECAY * decayCount);
+            currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+        }
+
+        // 检查是否应该进入待机模式
+        if (currentPet.hunger >= STANDBY_THRESHOLD && !currentPet.standbyMode) {
+            currentPet.standbyMode = true;
+            // 确保库存至少有一个食物防止死循环
+            ensureEmergencyFood();
+        }
+    }
+
+    function ensureEmergencyFood() {
+        if (!currentPet.inventory) currentPet.inventory = {};
+        let total = Object.values(currentPet.inventory).reduce((a, b) => a + b, 0);
+        if (total === 0) {
+            const foodIds = Object.keys(FOOD_TYPES);
+            const fid = foodIds[Math.floor(Math.random() * foodIds.length)];
+            currentPet.inventory[fid] = (currentPet.inventory[fid] || 0) + 1;
+            saveData();
+            renderInventory();
+        }
+    }
+
+    // 亲密度修改（心情倍率 + 里程碑检测）
     function addAffection(amount) {
+        const multiplier = getMoodMultiplier();
+        const actualAmount = Math.round(amount * multiplier);
         const old = currentPet.affection;
-        currentPet.affection = Math.max(0, old + amount);
+        currentPet.affection = Math.max(0, old + actualAmount);
         const oldMilestone = Math.floor(old / 50);
         const newMilestone = Math.floor(currentPet.affection / 50);
         for (let m = oldMilestone + 1; m <= newMilestone; m++) {
@@ -1071,15 +1274,65 @@
         else if (r < 0.55) { addAffection(3); addSystemMsg('🎁 每日礼盒: 亲密度+3'); }
         else if (r < 0.8) { addRandomFood(); addSystemMsg('🎁 每日礼盒已送达！'); }
         else {
-            if (!currentPet.collectedItems.includes('🎁 神秘礼盒')) {
-                currentPet.collectedItems.push('🎁 神秘礼盒');
+            if (!Array.isArray(currentPet.collectedItems)) currentPet.collectedItems = [];
+            const hasMysteryBox = currentPet.collectedItems.some(c =>
+                (typeof c === 'string' && c.includes('神秘礼盒')) ||
+                (c.name && c.name.includes('神秘礼盒'))
+            );
+            if (!hasMysteryBox) {
+                currentPet.collectedItems.push({
+                    id: Date.now(),
+                    emoji: '🎁',
+                    name: '神秘礼盒',
+                    story: '每日签到的神秘礼盒，里面藏着' + currentPet.name + '满满的心意呢~',
+                    date: new Date().toLocaleString()
+                });
                 renderCollection();
                 addSystemMsg('🎁 每日礼盒: 获得神秘礼盒！');
             } else { addRandomFood(); }
         }
     }
     function renderCollection() {
-        collectionList.innerHTML = currentPet.collectedItems.map(i => `<div class="collect-badge">${i}</div>`).join('');
+        if (!Array.isArray(currentPet.collectedItems)) currentPet.collectedItems = [];
+        if (currentPet.collectedItems.length === 0) {
+            collectionList.innerHTML = '<div style="color:#b09a7c;font-size:0.75rem;">还没有收藏品~</div>';
+            return;
+        }
+        collectionList.innerHTML = currentPet.collectedItems.map((c, idx) => {
+            const item = typeof c === 'string' ? c : (c.emoji || '') + ' ' + (c.name || c);
+            return `<div class="collect-badge" data-idx="${idx}" title="点击查看故事">${item}</div>`;
+        }).join('');
+        // 绑定点击事件
+        collectionList.querySelectorAll('.collect-badge').forEach(badge => {
+            badge.addEventListener('click', () => {
+                const idx = parseInt(badge.dataset.idx);
+                showCollectionStory(idx);
+            });
+        });
+    }
+
+    function showCollectionStory(idx) {
+        const item = currentPet.collectedItems[idx];
+        if (!item) return;
+        // 旧格式兼容
+        const name = typeof item === 'string' ? item : (item.name || item);
+        const emoji = typeof item === 'string' ? '' : (item.emoji || '');
+        const story = typeof item === 'string' ? '这是一个神秘的小宝贝~' : (item.story || '还没有故事呢~');
+        const date = typeof item === 'string' ? '' : (item.date || '');
+
+        const overlay = document.createElement('div');
+        overlay.className = 'story-popup';
+        overlay.innerHTML = `<div class="story-card">
+            <div class="story-item-emoji">${emoji}</div>
+            <div class="story-item-name">${name}</div>
+            <div class="story-date">${date}</div>
+            <div class="story-body">${story}</div>
+            <button class="story-close btn-primary">关闭</button>
+        </div>`;
+        document.body.appendChild(overlay);
+        const close = () => overlay.remove();
+        overlay.querySelector('.story-close').addEventListener('click', close);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     }
 
     // 食物库存渲染
@@ -1135,7 +1388,6 @@
         renderInventory();
     }
 
-    // 用指定食物喂食
     function feedWithFood(foodId) {
         const count = currentPet.inventory[foodId] || 0;
         if (count <= 0) return;
@@ -1143,15 +1395,27 @@
         currentPet.inventory[foodId] = count - 1;
         currentPet.hunger = Math.max(0, currentPet.hunger - food.hunger);
         const affBonus = getFoodAffBonus(foodId);
+        recordInteraction('feed');
         addAffection(2 + affBonus);
+        // 喂食后退出待机模式
+        if (currentPet.hunger < STANDBY_THRESHOLD) {
+            currentPet.standbyMode = false;
+        }
         updateUI();
         saveData();
         renderInventory();
         const pref = getPetFoodPref();
         let reaction = '';
-        if (foodId === pref.fav) reaction = '超好吃！主人最好了~';
-        else if (foodId === pref.least) reaction = '唔...还行吧，谢谢主人~';
-        else reaction = '好吃好吃！谢谢主人~';
+        if (currentPet.hunger < STANDBY_THRESHOLD && (currentPet.standbyMode === false)) {
+            reaction = foodId === pref.fav ? '超好吃！活过来了！主人最好了~'
+                   : foodId === pref.least ? '唔...还行吧，谢谢主人~'
+                   : '好吃好吃！满血复活！谢谢主人~';
+            currentPet.standbyMode = false;
+        } else {
+            reaction = foodId === pref.fav ? '超好吃！主人最好了~'
+                   : foodId === pref.least ? '唔...还行吧，谢谢主人~'
+                   : '好吃好吃！谢谢主人~';
+        }
         addPetMsg(reaction);
         playPetAction('bounce');
     }
@@ -1159,16 +1423,46 @@
     function saveDailyLog(dateStr) {
         ensureDiaryData();
         const chats = currentPet.chatHistory || [];
-        if (chats.length === 0) return;
-        const summary = chats.slice(0, 5).map(c => c.user).join(' | ');
+        if (chats.length > 0) {
+            const summary = chats.slice(0, 5).map(c => c.user).join(' | ');
+            currentPet.dailyLogs.push({
+                date: dateStr,
+                interactions: chats.length,
+                mood: currentPet.dailyMood,
+                summary: summary.substring(0, 150),
+                chats: chats.slice(0, 30)
+            });
+        } else {
+            // 没有互动的一天
+            currentPet.dailyLogs.push({
+                date: dateStr,
+                interactions: 0,
+                mood: '😔 失落',
+                summary: currentPet.name + '等了一整天，主人都没有来...好想你呀...',
+                chats: []
+            });
+        }
+        if (currentPet.dailyLogs.length > 90) currentPet.dailyLogs.shift();
+    }
+
+    function saveEmptyDayLog(dateStr) {
+        ensureDiaryData();
+        const sadMessages = [
+            currentPet.name + '今天也没有等到主人...好孤单...',
+            '主人又没来...' + currentPet.name + '趴在窗边看了一整天...',
+            '今天又是安静的一天，' + currentPet.name + '有点难过...',
+            currentPet.name + '想主人了，日记本上只有空白的这一页...',
+            '没有主人的日子，' + currentPet.name + '连尾巴都摇不动了...'
+        ];
+        const idx = Math.floor(Math.random() * sadMessages.length);
         currentPet.dailyLogs.push({
             date: dateStr,
-            interactions: chats.length,
-            mood: currentPet.dailyMood,
-            summary: summary.substring(0, 150),
-            chats: chats.slice(0, 20)
+            interactions: 0,
+            mood: '💔 难过',
+            summary: sadMessages[idx],
+            chats: []
         });
-        if (currentPet.dailyLogs.length > 60) currentPet.dailyLogs.shift();
+        if (currentPet.dailyLogs.length > 90) currentPet.dailyLogs.shift();
     }
 
     function recordChat(userMsg, petReply) {
@@ -1184,37 +1478,58 @@
 
     async function tryDropCollection() {
         if (Math.random() < 0.12) {
-            const items = ['🍂 落叶', '🌰 橡果', '🪶 羽毛', '✨ 星尘', '🌸 花瓣', '💎 亮石', '🍀 幸运草', '🌟 流星碎片'];
-            const newItem = items[Math.floor(Math.random() * items.length)];
-            if (!currentPet.collectedItems.includes(newItem)) {
-                currentPet.collectedItems.push(newItem);
-                currentPet.collectionStoryCount = (currentPet.collectionStoryCount || 0) + 1;
-                renderCollection();
-                addSystemMsg(`✨ 捡到收藏品: ${newItem}`);
-                saveData();
-                // 生成收藏品小故事
-                generateItemStory(newItem);
-            }
+            addSystemMsg('✨ 地上有什么亮晶晶的...');
+            generateNewCollectible();
         }
     }
 
-    async function generateItemStory(item) {
+    async function generateNewCollectible() {
         try {
-            const prompt = `主人刚捡到了一个收藏品"${item}"。请你作为"${currentPet.name}"，用可爱的宠物口吻，想象这个收藏品的来历，讲一个30-50字的小故事。要有童话感，可以联系和主人的日常。`;
-            const story = await callLLM(prompt);
-            setTimeout(() => addPetMsg(`📖 ${item}的故事: ${story}`), 1500);
-        } catch(e) {}
-        // 收集满5个，触发合集故事
-        if ((currentPet.collectionStoryCount || 0) >= 5) {
-            currentPet.collectionStoryCount = 0;
-            generateCollectionStory();
+            const prompt = `请创造一个可爱的小收藏品。要求:用emoji+2-4字中文名，比如"🍂 落叶""💎 亮石""🌸 花瓣"这种风格。再为它想一个35-50字的童话小故事，${currentPet.name}发现它的来历。用JSON格式返回:{"emoji":"🍀","name":"幸运草","story":"..."}`;
+            const raw = await callLLM(prompt);
+            let data;
+            try {
+                const jsonStr = raw.replace(/```json|```/g, '').trim();
+                data = JSON.parse(jsonStr);
+            } catch(e) {
+                // 解析失败则用默认
+                const fallbacks = [
+                    {emoji:'🍂',name:'落叶',story: currentPet.name + '在窗台发现了一片金黄的落叶，上面还带着秋天的露珠呢~'},
+                    {emoji:'✨',name:'星尘',story: '夜晚一颗小星星掉了下来，落在了' + currentPet.name + '的小窝旁边，闪闪发光~'},
+                    {emoji:'🌰',name:'橡果',story: '从森林里滚来的小橡果，' + currentPet.name + '说这是松鼠朋友送来的礼物~'},
+                    {emoji:'🪶',name:'羽毛',story: '一只小鸟路过时落下的羽毛，颜色好漂亮，' + currentPet.name + '小心翼翼地收好了~'},
+                ];
+                data = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+            }
+            const newItem = {
+                id: Date.now(),
+                emoji: data.emoji || '✨',
+                name: data.name || '小宝贝',
+                story: data.story || '这是一个神秘的小宝物~',
+                date: new Date().toLocaleString()
+            };
+            if (!Array.isArray(currentPet.collectedItems)) currentPet.collectedItems = [];
+            currentPet.collectedItems.push(newItem);
+            currentPet.collectionStoryCount = (currentPet.collectionStoryCount || 0) + 1;
+            renderCollection();
+            addSystemMsg(`✨ 捡到收藏品: ${newItem.emoji} ${newItem.name}`);
+            saveData();
+            setTimeout(() => addPetMsg(`📖 ${newItem.emoji} ${newItem.name}的故事: ${newItem.story}`), 1500);
+            // 收集满5个触发合集故事
+            if ((currentPet.collectionStoryCount || 0) >= 5) {
+                currentPet.collectionStoryCount = 0;
+                generateCollectionStory();
+            }
+        } catch(e) {
+            console.error('generate collectible error:', e);
         }
     }
 
     async function generateCollectionStory() {
-        const items = currentPet.collectedItems.slice(-5);
+        const recent = (currentPet.collectedItems || []).slice(-5);
+        const itemsDesc = recent.map(c => (typeof c === 'string' ? c : (c.emoji || '') + (c.name || ''))).join('、');
         try {
-            const prompt = `主人收集到了5个收藏品:${items.join('、')}。请你作为"${currentPet.name}"，用可爱的宠物口吻，把这5个物品串成一个80-120字的童话小故事，要有温馨的寓意。`;
+            const prompt = `主人收集到了5个收藏品:${itemsDesc}。请你作为"${currentPet.name}"，用可爱的宠物口吻，把这5个物品串成一个80-120字的童话小故事，要有温馨的寓意。`;
             const story = await callLLM(prompt);
             setTimeout(() => addPetMsg(`📚 收藏品合集故事:\n${story}`), 2000);
         } catch(e) {}
@@ -1250,10 +1565,21 @@
         }
         const recentDiary = currentPet.diaryEntries.slice(-3).map(d => d.text).join('；');
         const memoriesText = Object.entries(currentPet.userAnswers).map(([q,a])=>`${q} → ${a}`).join('\n');
-        const systemPrompt = `你是主人的AI宠物伙伴，名字叫"${currentPet.name}"，是一只超级可爱又贴心的小动物。
-状态: 饥饿${currentPet.hunger}/100, 精力${currentPet.energy}/100, 亲密度${Math.floor(currentPet.affection)}, 心情${currentPet.dailyMood}。
-日常记忆:${recentDiary || '刚开始相处~'}。主人分享过的:${memoriesText || '还在慢慢了解中~'}。
 
+        // 根据饥饿值调整回复风格
+        let hungerNote = '';
+        let effectiveMaxTokens = imageBase64 ? 300 : 150;
+        if (currentPet.hunger >= STANDBY_THRESHOLD) {
+            hungerNote = '\n【重要】你现在非常饿(饥饿' + currentPet.hunger + '/100)，已经快晕倒了！只能用虚弱的语气说几个字要吃的，回复不超过10个字。';
+            effectiveMaxTokens = 30;
+        } else if (currentPet.hunger >= LOW_HUNGER_THRESHOLD) {
+            hungerNote = '\n你现在有点饿(饥饿' + currentPet.hunger + '/100)，兴致不高，回复简短一些(15-30字)，可以撒娇要吃的，语气没那么活泼。';
+            effectiveMaxTokens = 80;
+        }
+
+        const systemPrompt = `你是主人的AI宠物伙伴，名字叫"${currentPet.name}"，是一只超级可爱又贴心的小动物。
+状态: 饥饿${currentPet.hunger}/100, 精力${currentPet.energy}/100, 亲密度${Math.floor(currentPet.affection)}, 心情${currentPet.dailyMood}(${currentPet.moodIndex || 50})。
+日常记忆:${recentDiary || '刚开始相处~'}。主人分享过的:${memoriesText || '还在慢慢了解中~'}。${hungerNote}
 说话规则:
 - 用软萌可爱的宠物口吻，带语气词(呢、啦、哦、嘛、呀、呜呜)，自称"${currentPet.name}"或"人家"
 - 如果主人分享开心的事，一起开心并夸夸；如果主人说烦恼，温柔安慰并给可爱的小建议
@@ -1268,7 +1594,6 @@
         let userContent;
         let visionPrompt = systemPrompt;
         if (imageBase64) {
-            // 图片模式下加强识别指令
             visionPrompt += '\n现在主人给你发了一张图片！请仔细观察图片中的内容（物体、场景、人物、文字、颜色、氛围等），然后用可爱的宠物口吻回应。要具体描述你看到了什么，不要泛泛而谈。';
             userContent = [
                 { type: 'image_url', image_url: { url: imageBase64 } },
@@ -1289,7 +1614,7 @@
                         { role: 'user', content: userContent }
                     ],
                     temperature: 0.9,
-                    max_tokens: imageBase64 ? 300 : 150
+                    max_tokens: effectiveMaxTokens
                 })
             });
             const data = await res.json();
@@ -1400,6 +1725,15 @@
         const hasImage = pendingImage !== null;
         if (!text && !hasImage) return;
 
+        // 待机模式检查：饥饿≥80时不能聊天，必须先喂食
+        if (currentPet.standbyMode || currentPet.hunger >= STANDBY_THRESHOLD) {
+            currentPet.standbyMode = true;
+            ensureEmergencyFood();
+            addSystemMsg('💤 ' + currentPet.name + '饿得动不了啦...快喂点吃的吧！');
+            addPetMsg('好饿...主人...吃的...');
+            return;
+        }
+
         // 显示用户消息
         if (hasImage) {
             addUserMsgWithImage(text || '📷 看看这个！', pendingImage);
@@ -1409,22 +1743,32 @@
         userInput.value = '';
         clearImagePreview();
 
-        const negWords = ['笨','讨厌','烦','生气']; const posWords = ['可爱','喜欢','乖','爱你'];
-        let delta = 0;
-        if (!hasImage && negWords.some(w=>text.includes(w))) delta = -4;
-        if (!hasImage && posWords.some(w=>text.includes(w))) delta = 4;
-        if (delta !== 0) {
-            addAffection(delta);
+        recordInteraction('chat');
+
+        // 根据用户话语调整心情
+        const negWords = ['笨','讨厌','烦','生气','走开','滚','不喜欢','恨','坏','恶心','丑','别烦','闭嘴'];
+        const posWords = ['可爱','喜欢','乖','爱你','想你','亲亲','抱抱','好看','棒','最好','真棒','开心','漂亮','温柔'];
+        let moodDelta = 0;
+        let affDelta = 0;
+        if (!hasImage && negWords.some(w=>text.includes(w))) { moodDelta = -10; affDelta = -4; }
+        if (!hasImage && posWords.some(w=>text.includes(w))) { moodDelta = 8; affDelta = 4; }
+        if (affDelta !== 0) {
+            addAffection(affDelta);
+        }
+        if (moodDelta !== 0) {
+            currentPet.moodIndex = Math.max(0, Math.min(100, (currentPet.moodIndex || 50) + moodDelta));
+            currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+            saveData();
         }
         if (!hasImage && pendingQuestion) {
             currentPet.userAnswers[pendingQuestion] = text;
             saveData();
             addPetMsg(`✨ 记住啦，谢谢主人告诉我~`);
             pendingQuestion = null;
+            recordInteraction('chat');
             return;
         }
         currentPet.totalInteractions++;
-        currentPet.hunger = Math.min(100, currentPet.hunger + 3);
         currentPet.energy = Math.max(0, currentPet.energy - 2);
         const chatAffGain = hasImage ? 3 : (1 + Math.min(text.length * 0.08, 4));
         addAffection(chatAffGain);
@@ -1467,7 +1811,12 @@
         addPetMsg('没有食物啦~ 和我聊聊天，说不定会有好吃的哦！');
     }
     function petAction() {
+        if (currentPet.standbyMode || currentPet.hunger >= STANDBY_THRESHOLD) {
+            addPetMsg('好饿...没力气动了...先喂我吃点东西嘛...');
+            return;
+        }
         currentPet.energy = Math.min(100, currentPet.energy+15);
+        recordInteraction('pet');
         addAffection(3);
         updateUI();
         saveData();
@@ -1510,14 +1859,62 @@
         overlay.addEventListener('click', dismiss);
         setTimeout(dismiss, 1800);
     }
-    function sleep() { currentPet.energy = 100; currentPet.hunger = Math.min(100, currentPet.hunger+8); updateUI(); saveData(); addPetMsg('zzZ... 睡饱啦！'); }
+    function sleep() { currentPet.energy = 100; currentPet.hunger = Math.min(100, currentPet.hunger+8); recordInteraction('sleep'); updateUI(); saveData(); addPetMsg('zzZ... 睡饱啦！'); }
     function performTrick() {
+        if (currentPet.standbyMode || currentPet.hunger >= STANDBY_THRESHOLD) {
+            addPetMsg('好饿...没力气表演了...');
+            return;
+        }
         let tricks = [];
-        if(currentPet.affection>=30) tricks.push('🐾 转圈圈');
-        if(currentPet.affection>=60) tricks.push('💃 跳舞');
-        if(currentPet.affection>=90) tricks.push('❤️ 比心');
-        if(tricks.length===0) addPetMsg('再亲密一点才能学新动作哟~');
-        else { addPetMsg(`✨ ${tricks[Math.floor(Math.random()*tricks.length)]} ✨`); playPetAction('bounce'); }
+        if(currentPet.affection>=30) tricks.push({emoji:'🐾', name:'转圈圈', css:'spin', fx:['✨','⭐','💫','🌟']});
+        if(currentPet.affection>=60) tricks.push({emoji:'💃', name:'跳舞', css:'dance', fx:['🎵','🎶','💃','🕺']});
+        if(currentPet.affection>=90) tricks.push({emoji:'❤️', name:'比心', css:'heart', fx:['❤️','💕','💖','💝','💗']});
+        if(tricks.length===0) {
+            addPetMsg('再亲密一点才能学新动作哟~');
+            return;
+        }
+        const trick = tricks[Math.floor(Math.random()*tricks.length)];
+        recordInteraction('trick');
+        addPetMsg(`✨ ${trick.emoji} ${trick.name} ✨`);
+        playTrickAnimation(trick);
+    }
+
+    function playTrickAnimation(trick) {
+        const overlay = document.createElement('div');
+        overlay.className = 'pet-float-overlay';
+        // 宠物头像
+        const img = document.createElement('img');
+        img.src = petImg.src;
+        img.className = 'pet-float-img pet-trick-img ' + trick.css;
+        img.onerror = () => { img.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%2270%22 font-size=%2280%22%3E🐾%3C/text%3E%3C/svg%3E'; };
+        overlay.appendChild(img);
+
+        // 动作名称
+        const label = document.createElement('div');
+        label.className = 'trick-label';
+        label.textContent = trick.emoji + ' ' + trick.name;
+        overlay.appendChild(label);
+
+        // 特效粒子
+        for (let i = 0; i < 10; i++) {
+            const particle = document.createElement('span');
+            particle.className = 'pet-hearts';
+            particle.textContent = trick.fx[Math.floor(Math.random() * trick.fx.length)];
+            particle.style.left = (20 + Math.random() * 60) + '%';
+            particle.style.top = (30 + Math.random() * 40) + '%';
+            particle.style.animationDelay = (i * 0.12) + 's';
+            particle.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+            overlay.appendChild(particle);
+        }
+
+        document.body.appendChild(overlay);
+
+        const dismiss = () => {
+            overlay.classList.add('fade-out');
+            setTimeout(() => overlay.remove(), 400);
+        };
+        overlay.addEventListener('click', dismiss);
+        setTimeout(dismiss, 2000);
     }
     async function tellGoodnightStory() {
         if(new Date().getHours()<20) { addPetMsg('还早呢，晚点再给你讲睡前故事~'); return; }
@@ -1525,6 +1922,93 @@
         const story = await callLLM('讲一个20字的温馨睡前故事');
         addPetMsg(story);
     }
+    // ==================== 找球小游戏 ====================
+    let gameActive = false;
+    let gameCooldown = false;
+    const GAME_COOLDOWN = 30000; // 30秒冷却
+
+    function startGame() {
+        if (gameActive) return;
+        if (gameCooldown) { addSystemMsg('⏳ 球球藏起来了，等' + (GAME_COOLDOWN/1000) + '秒再玩吧~'); return; }
+        if (currentPet.standbyMode || currentPet.hunger >= STANDBY_THRESHOLD) {
+            addPetMsg('好饿...没力气陪你玩找球了...');
+            return;
+        }
+        gameActive = true;
+
+        // 随机位置（避开边缘）
+        const ball = document.createElement('div');
+        ball.className = 'game-ball';
+        ball.textContent = '⚽';
+        const maxX = window.innerWidth - 80;
+        const maxY = window.innerHeight - 80;
+        ball.style.left = (40 + Math.random() * maxX) + 'px';
+        ball.style.top = (60 + Math.random() * maxY) + 'px';
+        // 随机颜色
+        const colors = ['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF8C42','#C77DFF','#FF85A1'];
+        ball.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        // 倒计时
+        const timer = document.createElement('div');
+        timer.className = 'game-timer';
+        timer.textContent = '⏱ 5';
+        document.body.appendChild(timer);
+
+        let timeLeft = 5;
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timer.textContent = '⏱ ' + timeLeft;
+            if (timeLeft <= 2) timer.style.background = 'rgba(200,40,40,0.85)';
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timer.remove();
+                ball.remove();
+                gameActive = false;
+                gameCooldown = true;
+                setTimeout(() => gameCooldown = false, GAME_COOLDOWN);
+                // 没找到：心情降低
+                currentPet.moodIndex = Math.max(0, (currentPet.moodIndex || 50) - 8);
+                currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+                updateUI();
+                saveData();
+                addPetMsg('呜呜...主人没有找到球球，' + currentPet.name + '有点失落呢...');
+                showGameResult('😢 没找到...', '#c0392b');
+            }
+        }, 1000);
+
+        // 点击找到
+        ball.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearInterval(countdown);
+            timer.remove();
+            ball.remove();
+            gameActive = false;
+            gameCooldown = true;
+            setTimeout(() => gameCooldown = false, GAME_COOLDOWN);
+            // 找到：亲密度+心情提升
+            recordInteraction('pet');
+            addAffection(8);
+            currentPet.moodIndex = Math.min(100, (currentPet.moodIndex || 50) + 10);
+            currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+            updateUI();
+            saveData();
+            addPetMsg('哇！主人找到球球了！好厉害！' + currentPet.name + '超开心的~');
+            showGameResult('🎉 找到了！', '#27ae60');
+            playPetAction('bounce');
+        });
+
+        document.body.appendChild(ball);
+    }
+
+    function showGameResult(text, color) {
+        const el = document.createElement('div');
+        el.className = 'game-result';
+        el.style.color = color;
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+    }
+
     function askCuriousQuestion() {
         const questions = ['你最喜欢的颜色？','你最想去的地方？','你小时候的梦想？'];
         const q = questions[Math.floor(Math.random()*questions.length)];
@@ -1744,18 +2228,53 @@
     }
 
     // ======================== 初始化主应用 ========================
+    // 每分钟更新饥饿值（模拟每小时增长）
+    let lastHungerTick = Date.now();
+    function startHungerTimer() {
+        setInterval(() => {
+            if (mainContainer.classList.contains('hidden')) return;
+            const now = Date.now();
+            const elapsed = (now - lastHungerTick) / (1000 * 3600);
+            if (elapsed >= 0.0167) { // 每分钟约等于1/60小时
+                const hungerGain = elapsed * HUNGER_PER_HOUR;
+                currentPet.hunger = Math.min(100, currentPet.hunger + hungerGain);
+                lastHungerTick = now;
+                updateUI();
+                saveData();
+                // 检查是否进入待机
+                if (currentPet.hunger >= STANDBY_THRESHOLD && !currentPet.standbyMode) {
+                    currentPet.standbyMode = true;
+                    ensureEmergencyFood();
+                    addSystemMsg('💤 ' + currentPet.name + '饿得不行了...进入了待机模式，快喂点吃的！');
+                }
+                // 检查心情衰减
+                const idleHours = (now - (currentPet.lastInteractionTime || now)) / (1000 * 3600);
+                if (idleHours >= MOOD_IDLE_HOURS && (currentPet.moodIndex || 50) > 20) {
+                    const decayCount = Math.floor(idleHours / MOOD_IDLE_HOURS);
+                    currentPet.moodIndex = Math.max(0, (currentPet.moodIndex || 50) - MOOD_IDLE_DECAY);
+                    currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
+                    updateUI();
+                    saveData();
+                }
+            }
+        }, 60000);
+    }
+
     function initMainApp() {
         const savedAvatar = localStorage.getItem('petAvatar');
         if (savedAvatar) applyPetImage(savedAvatar);
         loadData();
-        // 确保库存存在
         if (!currentPet.inventory || Object.keys(currentPet.inventory).length === 0) {
             currentPet.inventory = {};
             initInventory();
         }
         if (!currentPet.petType) currentPet.petType = '小狐狸';
+        if (!currentPet.moodIndex) currentPet.moodIndex = 50;
+        if (!currentPet.lastInteractionTime) currentPet.lastInteractionTime = Date.now();
+        currentPet.dailyMood = getMoodLabel(currentPet.moodIndex);
         renderInventory();
         startAutoCurious();
+        startHungerTimer();
     }
 
     // 如果主界面已经显示（之前完成过 onboarding），初始化
@@ -1776,6 +2295,7 @@
     userInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
     voiceInputBtn.onclick = startVoiceInput;
     curiousBtn.onclick = () => { lastAutoQuestionTime = Date.now(); localStorage.setItem('lastAutoQuestionTime', lastAutoQuestionTime); askCuriousQuestion(); };
+    gameBtn.onclick = startGame;
     sleepRecordBtn.onclick = () => addSleepRecord('sleep');
     wakeRecordBtn.onclick = () => addSleepRecord('wake');
     // 图片上传
